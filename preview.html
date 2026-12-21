@@ -177,6 +177,12 @@
   .row summary{cursor:pointer;color:var(--orange2)}
   .row .name,.row .why{overflow-wrap:anywhere}
   .row .main{min-width:min(150px,100%)}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-5px 0 14px}
+.filters button{font:600 14px system-ui;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:10px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--orange2);color:#14161a}
+#matches,.suggest{font-size:13px;color:var(--muted)}
+.suggest summary{cursor:pointer;margin-bottom:12px}
+#catalog{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -193,8 +199,12 @@
 <h2 id="board">The Board — ranked by purchases</h2>
 <p class="sub">Purchases set the ranking. Checked totals include shipping, fees and tax. Unverified prices may exclude shipping or tax. Order minimums appear below the item.</p>
 
-<div class="request">
-  <h3>Request research</h3>
+<div id="catalog">
+<input class="search" id="catalogSearch" type="search" aria-label="Search the catalog" placeholder="Search the catalog — gloves, discs, tips…">
+<div class="filters"><button type="button" id="allItems">All products</button><button type="button" id="gloveFilter">Gloves</button><span id="matches" role="status"></span></div>
+</div>
+<details class="suggest"><summary>Request research</summary><div class="request">
+
   <p>Save an item to research on this device.</p>
   <div class="fields">
     <input id="reqProduct" type="text" placeholder="Product — e.g. flap discs, soapstone, MIG wire">
@@ -203,8 +213,7 @@
   </div>
   <div class="queued" id="reqMsg"></div>
   
-</div>
-<input class="search" id="catalogSearch" type="text" placeholder="Search the catalog — gloves, discs, tips…">
+</div></details>
 <p style="color:var(--muted);font-size:12.5px;margin-bottom:14px">Buy links may earn GRITGRADE a commission through affiliate programs — that is how the research stays free. Verdicts are written before links exist and never change for a commission. Purchases through tracked links count as votes automatically.</p>
 <div id="buckets"></div>
 <footer>GRITGRADE. No sponsored verdicts. Prices dated; re-verify before ordering.</footer>
@@ -252,9 +261,9 @@ function orderCost(q){
    Swap BOARD for a sheet feed later; rendering stays the same. */
 var BOARD=[
  {cat:'Work Gloves',rows:[
-  {id:'gloves:pip',img:'https://ptcleaningsupply.com/cdn/shop/files/pip-39-c122-latex-coated-cottonpoly-gloves-medium-10-gauge-naturalblue-12-pairs-2.jpg?v=1715093092&width=120',url:'https://www.fullsource.com/pip-39-c122/',tier:'Budget',name:'PIP 39-C122',price:1.25,unit:'/ pair',why:'Cotton-blend, smooth latex, abrasion 2. Cheapest honest glove; thinner palm wears faster.'},
-  {id:'gloves:atlas',img:'https://sentrysafetyservices.com/cdn/shop/files/SHOWA_ATLAS_300_1000x1000px_rgb_120x.webp?v=1793211562&width=120',url:'https://sentrysafetyservices.com/products/showa-atlas-300-glovesdozen',tier:'GRITGRADE Pick',name:'Showa Atlas 300',price:1.62,unit:'/ pair',why:'Cotton-blend, crinkle latex, abrasion 4, washable. The fine line: double the abrasion life for 37¢ more.'},
-  {id:'gloves:helix',img:'https://safetygloves.com/cdn/shop/files/1060-Gator-x3_120x.jpg?v=1787325839&width=120',url:'https://safetygloves.com/products/helix-1060',tier:'Pro',name:'HexArmor Helix 1060',price:3.99,unit:'/ pair',why:'Polycotton, wrinkle latex, cut A2. Best feel; 2.5× the GRITGRADE Pick price for comfort, not life.'}]},
+  {id:'gloves:pip',img:'https://ptcleaningsupply.com/cdn/shop/files/pip-39-c122-latex-coated-cottonpoly-gloves-medium-10-gauge-naturalblue-12-pairs-2.jpg?v=1715093092&width=120',url:'https://www.fullsource.com/pip-39-c122/',tier:'Budget',name:'PIP 39-C122',price:1.25,unit:'/ pair',deal:'Sold by the dozen · $14.99 for 12 pairs',why:'The $1.25 price is per pair. Full Source offers free shipping on eligible orders over $99 with code FREESHIP. One dozen falls short.'},
+  {id:'gloves:atlas',img:'https://sentrysafetyservices.com/cdn/shop/files/SHOWA_ATLAS_300_1000x1000px_rgb_120x.webp?v=1793211562&width=120',url:'https://sentrysafetyservices.com/products/showa-atlas-300-glovesdozen',tier:'GRITGRADE Pick',name:'Showa Atlas 300',price:1.62,unit:'/ pair',deal:'Price per pair when buying a dozen',why:'The textured palm gives you extra grip. Confirm the 12-pair price and shipping at checkout. The free shipping minimum is unknown.'},
+  {id:'gloves:helix',img:'https://safetygloves.com/cdn/shop/files/1060-Gator-x3_120x.jpg?v=1787325839&width=120',url:'https://safetygloves.com/products/helix-1060',tier:'Pro',name:'HexArmor Helix 1060',price:3.99,unit:'/ pair',deal:'Free shipping on eligible orders over $75',why:'The thin knit makes it easier to handle small parts. Check shipping if you only need one pair.'}]},
  {cat:'Strip Discs',rows:[
   {id:'strip:temu',img:'https://i5.walmartimages.com/seo/Strip-Discs-Stripping-Wheel-Angle-Grinder-Clean-And-Paint-Coating-Rust-Welds-Oxidation_fb49df8d-9747-415e-a05e-f134bd58eece.51df5bb3a4e5189580b48ed95731f14b.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF',url:'https://www.temu.com/11pcs-purple-4-4-5-5-inch-multi-specification-rust-and-paint-removal-wheels-perfect-for-metal-wood-fiberglass-easy-surface-preparation-g-606828125611214.html',tier:'GRITGRADE Pick',name:'Temu 9-pack, 4 in black',price:0.90,unit:'/ disc',deal:'Free shipping over $30',why:'Check the 7/8-inch arbor before ordering.'},
   {id:'strip:ebayblue',img:'https://i.ebayimg.com/images/g/qmMAAOSwnZ9mOeo9/s-l140.jpg',url:'https://www.ebay.com/itm/357230766184',tier:'Mid',name:'eBay 20-pack blue, 4.5 in',price:1.28,unit:'/ disc',why:'Decent disc, over the $1.10 max. Paying more for a bigger disc most grinders do not need.'},]},
@@ -272,7 +281,7 @@ var BOARD=[
   {id:'spatter:weldkleen-gal',img:'https://i5.walmartimages.com/seo/Weld-Kleen-Anti-Splatter-350-Bottle-1-gal-007090_f1714ffd-d002-4c34-bc42-6a2a425c0389.5bfefeee4f16c4a41562f561ea004d45.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF',url:'https://www.ebay.com/itm/334727500317',tier:'GRITGRADE Pick',name:'Weld-Kleen 350, 1 gal — eBay/Zoro',price:0.22,unit:'/ oz',deal:'Zoro’s $0.18/oz takes a $100 order',why:'One gallon at $22.59 plus $5.99 shipping comes to $28.58 before tax. Water-based and silicone-free.'},
   {id:'spatter:weldkleen-5gal',img:'https://i5.walmartimages.com/seo/Weld-Aid-Antispatter-5-gal-Bottle-007091_db7add6e-7301-4e51-ab0f-4dfa87a65de3_1.b89a9c66fe6b248cbebe199229b5b731.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF',url:'https://www.walmart.com/ip/19298166',tier:'Bulk',name:'Weld-Kleen 350, 5 gal — Walmart',price:0.16,unit:'/ oz',why:'$103.24 free shipping, cheapest landed per oz anywhere. Years of supply — store where it will not freeze.'}]},
  {cat:'Leather Welding Gloves',rows:[
-  {id:'gauntlet:hf39664',img:'https://www.harborfreight.com/media/catalog/product/3/9/39664_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120',url:'https://www.harborfreight.com/welding-gloves-39664.html',tier:'Budget',name:'Harbor Freight 39664, 14 in',price:7.29,unit:'/ pair',why:'Split cowhide, flannel lining. In-store price — shipping a single pair kills it. Consumable-grade, buy spares.'},
+  {id:'gauntlet:hf39664',img:'https://www.harborfreight.com/media/catalog/product/3/9/39664_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120',url:'https://www.harborfreight.com/welding-gloves-39664.html',tier:'Budget',name:'Harbor Freight 39664, 14 in',price:7.29,unit:'/ pair',deal:'In-store price for one pair',why:'Split cowhide with a flannel lining. If you order online, check shipping and tax before comparing prices.'},
   {id:'gauntlet:tillman50xl',img:'https://cdn11.bigcommerce.com/s-82xqw/images/stencil/608x608/products/16213/36942/956L_Thirds_500px__37932.1688425935.jpg?c=2&width=120',url:'https://www.weldingsuppliesfromioc.com/products/tillman-50-top-grain-cowhide-mig-welding-gloves?variant=46439555039519',tier:'GRITGRADE Pick',name:'Tillman 50XL top/split cowhide, XL — IOC',price:23.99,unit:'/ pair',deal:'Free shipping on orders over $75',why:'We like the flexibility for TIG and MIG. One pair is listed at $23.99 before shipping and tax. Four pairs clear the minimum at $95.96 before tax.'},
   {id:'gauntlet:tillman750',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/gloves-tillman-premium-elkskin-stick-welding-gloves-750-1230937408.jpg?v=1775094370&width=120',url:'https://store.cyberweld.com/products/tillman-premium-elkskin-leather-stick-welding-gloves-750',tier:'Pro',name:'Tillman 750 elkskin, 14 in — Cyberweld',price:32.00,unit:'/ pair',deal:'Free shipping on orders over $99',why:'Elkskin stays soft after heat. One pair at $32 falls short of free shipping.'}]},{cat:'Work Boots',rows:[{id:'boots:keen-simon',img:'https://shop.simon.com/cdn/shop/files/428f133e804a4f49b857f04a0e324659_1800x1800.jpg?v=1796217519&width=120',url:'https://shop.simon.com/products/mens-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown?variant=68183954915388',tier:'Budget',name:'KEEN Mt Vernon MET 1016166, 13 Wide — ShopSimon',price:171.95,unit:'/ pair',why:'$167 + ~$4.95 shipping estimated, final sale. Cheapest exact 13 Wide found; confirm shipping at checkout.'},{id:'boots:keen-snagged',img:'https://snaggedandbagged.com/cdn/shop/files/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown-1.jpg?v=1796140405&width=120',url:'https://snaggedandbagged.com/products/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown?variant=68224276496657',tier:'GRITGRADE Pick',name:'KEEN Mt Vernon MET 1016166, 13 2E — Snagged & Bagged',price:175.00,unit:'/ pair',why:'$170 + $5 flat shipping, verified landed, new with tags, final sale. Only makes sense because the fit is known.'},{id:'boots:keen-chets',img:'https://snaggedandbagged.com/cdn/shop/files/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown-1.jpg?v=1796140405&width=120',url:'https://chetsshoes.com/products.php?productId=178&setCurrencyId=1&sku=887194865994',tier:'Pro',name:'KEEN Mt Vernon MET 1016166 — Chet Shoes',price:235.00,unit:'/ pair',deal:'One pair clears the $100 shipping minimum',why:'Check the size and width before ordering.'}]},
  {cat:'TIG Tungsten 3/32',rows:[
@@ -411,12 +420,27 @@ render();
 </script>
 
 <script>
-document.getElementById('catalogSearch').addEventListener('input',function(){
- var q=this.value.toLowerCase();
- document.querySelectorAll('.bucket').forEach(function(b){
-  b.style.display=b.textContent.toLowerCase().includes(q)?'':'none';
- });
-});
+(function(){
+ const input=document.getElementById('catalogSearch'),all=document.getElementById('allItems'),gloves=document.getElementById('gloveFilter');
+ function filter(){
+  const q=input.value.trim().toLowerCase().replace(/\bgl(?:u|o)v(?:e)?s?\b/g,'glove').replace(/\s+/g,' ');
+  let count=0;
+  document.querySelectorAll('.bucket').forEach(function(b){
+   const text=b.textContent.toLowerCase();
+   const show=q.split(' ').every(term=>text.includes(term));
+   b.style.display=show?'':'none';
+   if(show)count+=b.querySelectorAll('.row').length;
+  });
+  all.setAttribute('aria-pressed',String(!q));
+  gloves.setAttribute('aria-pressed',String(q==='glove'));
+  document.getElementById('matches').textContent=count?count+' products':'No matches. Try All products.';
+ }
+ input.addEventListener('input',filter);
+ all.onclick=()=>{input.value='';filter()};
+ gloves.onclick=()=>{input.value='Gloves';filter()};
+ input.value=new URLSearchParams(location.search).get('q')||'';
+ filter();
+})();
 </script>
 </body>
 </html>
