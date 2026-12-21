@@ -14,69 +14,31 @@
 <meta name="theme-color" content="#14161a">
 <title>GRITGRADE — Shop Research</title>
 <style>
-  :root{--bg:#14161a;--panel:#1d2026;--panel2:#23272f;--line:#333842;--text:#e8e6e1;--muted:#9aa0ab;--orange:#d9a441;--orange2:#e8c877;--green:#3ecf6e;--yellow:#f5c542;--red:#ff5a5a;--gray:#8a8f98}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-  .wrap{max-width:980px;margin:0 auto;padding:0 18px 60px}
-  header{padding:44px 0 26px;border-bottom:3px solid var(--orange)}
-  .kicker{letter-spacing:.28em;font-size:12px;color:var(--orange);font-weight:700;text-transform:uppercase}
-  h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:8px 0 6px;font-weight:900;text-transform:uppercase}
-  h1 span{color:var(--orange)}
-  .tag{color:var(--muted);font-size:17px;max-width:660px}
-  .tag b{color:var(--text)}
-  .byline{margin-top:14px;font-size:13px;color:var(--muted)}
-  .byline b{color:var(--text)}
-  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-  .cats a{border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--text);text-decoration:none;font-size:13.5px;font-weight:600}
-  .cats a:hover{border-color:var(--orange);color:var(--orange2)}
-  h2{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange2);margin:42px 0 6px}
-  .sub{color:var(--muted);font-size:15px;margin-bottom:16px;max-width:680px}
-  .savings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
-  .save{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px}
-  .save .big{font-size:32px;font-weight:900;color:var(--green);line-height:1.1}
-  .save .what{font-size:14px;color:var(--muted);margin-top:4px}
-  .board{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th{text-align:left;padding:11px 14px;background:var(--panel2);color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-  td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
-  .verdict{font-weight:800;letter-spacing:.06em;white-space:nowrap}
-  .buy{color:var(--green)} .ok{color:var(--yellow)} .pass{color:var(--red)} .priceit{color:var(--gray)}
-  .per{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-  .vcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:12px;padding:20px}
-  .vcard.pass-card{border-top-color:var(--red)}
-  .vcard .cat{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .vcard .price{font-size:38px;font-weight:900;line-height:1.15;margin:4px 0}
-  .vcard .price small{font-size:16px;color:var(--muted);font-weight:600}
-  .vcard p{color:var(--muted);font-size:14.5px}
-  .vcard .stamp{display:inline-block;margin-top:12px;font-weight:900;letter-spacing:.1em;border:2px solid currentColor;border-radius:6px;padding:3px 10px;transform:rotate(-2deg)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .card h3{font-size:18px;margin-bottom:6px}
-  .target{color:var(--orange2);font-weight:700;font-size:14px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:14.5px}
-  .card .must{color:var(--text);font-size:14.5px;margin-bottom:8px}
-  .note{background:var(--panel);border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:18px 20px;margin-bottom:14px}
-  .note h3{font-size:18px;margin-bottom:4px}
-  .note .date{color:var(--muted);font-size:13px;margin-bottom:8px}
-  .note p{color:#cfd3da;font-size:15px}
-  .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .step .n{font-size:28px;font-weight:900;color:var(--orange)}
-  .step h3{font-size:16px;margin:4px 0 6px}
-  .step p{color:var(--muted);font-size:14.5px}
-  .pride{background:var(--panel);border:1px solid var(--orange);border-radius:12px;padding:22px}
-  .pride h3{font-size:20px;margin-bottom:8px}
-  .pride p{color:#cfd3da;font-size:15.5px}
-  a{color:var(--orange2)}
-  .cta{display:block;background:var(--orange);color:#14161a;text-decoration:none;font-weight:800;text-align:center;padding:16px;border-radius:12px;font-size:17px;margin-top:14px}
-  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-
-  .logo-wrap{position:relative;width:min(340px,80vw);aspect-ratio:1/1;margin:0 auto 10px}
-  .logo-wrap img{position:absolute;inset:4%;width:92%;height:92%;display:block;border-radius:50%}
-  @media (prefers-reduced-motion:no-preference){
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#efc674;--muted:#bcc0c4;--line:#37393c}
+body{margin:0;background:#111315;color:#faf5e9;font:14px/1.45 system-ui,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 clamp(10px,3vw,28px) 34px}
+button,input,a,summary{font:inherit;cursor:pointer;color:inherit}
+button,input{border:0;background:none}
+button{padding:0;font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}
+nav{display:flex;align-items:center;gap:2px 15px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
+nav button{min-height:39px;font-size:13px}
+nav [aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+#menu{display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.06em;margin-right:auto}
+#menu i{width:17px;height:2px;background:currentColor;box-shadow:0 5px,0 -5px}
+#coupons{border:1px dashed var(--gold);border-radius:7px;padding:0 13px;color:var(--gold)}
+#coupons[aria-pressed=true]{background:var(--gold);color:#181818}
+.links{width:100%;display:flex;gap:0 12px;justify-content:space-between;flex-wrap:wrap}
+#more{padding:9px 0 14px;border-bottom:1px solid var(--line)}
+#more button{padding:10px 13px 10px 0;color:var(--gold)}
+summary{color:var(--gold);padding:8px 0;font-weight:600}
+header{display:flex;align-items:center;gap:13px;margin:17px 0}
+.logo-wrap{position:relative;width:59px;flex:none}
+.logo-wrap img{width:100%;height:auto;display:block;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){
     .logo-wrap::after{
-      content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+      content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
       background:conic-gradient(transparent 0deg,#f0cc88 3deg,transparent 6deg);
       mask:radial-gradient(closest-side,transparent calc(100% - 1px),black 100%);
       opacity:0;animation:rim-light 2.8s ease-in-out .25s both;
@@ -87,113 +49,51 @@
     35%,65%{opacity:.48}
     100%{opacity:0;transform:rotate(48deg)}
   }
-  header{text-align:center}
-  .tag,.byline{margin-left:auto;margin-right:auto}
-  .cats{justify-content:center}
-  .vcard{position:relative;transition:transform .25s ease,border-color .25s ease}
-  .vcard:hover{transform:translateY(-4px);border-color:var(--orange)}
-  .vcard .mark{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:8px;opacity:.92}
-  .stamp{animation:slam .5s cubic-bezier(.2,2.2,.4,1) both}
-  @keyframes slam{from{opacity:0;transform:rotate(-14deg) scale(2.2)}to{opacity:1;transform:rotate(-2deg) scale(1)}}
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-}50%{opacity:1;transform:scale(1.5)}}
+h1{margin:0;font:1000 clamp(26px,7.9vw,38px)/1 system-ui;letter-spacing:-.045em}
+h1 span{color:var(--gold)}
+header p{font-size:12px;color:var(--muted);margin:4px 0 0}
+form,.fields{display:flex;gap:6px}
+.fields{flex-wrap:wrap}
+input{border-radius:8px;min-width:0;flex:1;background:#faf7f0;color:#222;padding:12px;font-size:16px;cursor:text}
+.fields input{flex-basis:200px}
+form button,.fields button,.buy{background:var(--gold);border-radius:8px;color:#1c1913;font-weight:800;padding:12px 16px}
+.bar{display:flex;align-items:center;margin:18px 0 4px;gap:10px}
+h2{font-size:18px;margin:0 auto 0 0}
+#matches,.fine,footer,.why,.price2 small,.offer a{color:var(--muted);font-size:12px}
+.fine{margin:0 0 14px}
+#buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:650px){#buckets{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:920px){#buckets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){.links{gap:0 6px}.links button{font-size:12px}#buckets{gap:8px}}
+.row{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1d2023;display:flex;flex-direction:column;overflow-wrap:anywhere;min-width:0}
+.photo{display:grid;place-items:center;background:white;position:relative;aspect-ratio:1.22;width:100%;flex:none;overflow:hidden}
+.photo img{position:absolute;width:88%;height:86%;object-fit:contain}
+.photo span{color:#565656;padding:12px;text-align:center}
+.body{display:flex;flex-direction:column;flex:1;padding:clamp(10px,2vw,15px)}
+.tier{color:var(--gold);font-size:10px;letter-spacing:.065em;text-transform:uppercase;font-weight:800}
+.name{font-weight:700;font-size:clamp(14px,2vw,16px);line-height:1.28;margin:5px 0 8px}
+.price2{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.price2 small{font-weight:500}
+.condition{font-size:12px;color:#f3d8a7;margin:6px 0}
+.why summary{font-size:13px;color:#efeee8}
+.why p{margin:0 0 10px}
+.offer{border:1px dashed #9c8150;border-radius:7px;margin:6px 0;padding:8px;color:var(--gold);font-size:12px}
+.offer button{min-height:42px;display:block;max-width:100%;font-size:13px;text-decoration:underline}
+.offer a{display:block}
+.buy{display:block;text-align:center;text-decoration:none;margin-top:auto;padding:11px 5px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0}
+[hidden]{display:none!important}
+</style></head>
+<body><div class="wrap">
+<nav aria-label="Shop categories">
+<button id="menu" aria-expanded="false" aria-controls="more"><i></i>Menu</button>
+<button id="coupons" data-group="Coupons">Coupons</button>
+<div class="links"><button data-group="All">All</button><button data-group="Gloves">Gloves</button><button data-group="Welders">Welders</button><button data-group="Grinding">Grinding</button><button data-group="Safety">Safety</button></div>
+</nav>
+<div id="more" hidden><button data-group="MIG">MIG supplies</button><button data-group="TIG">TIG supplies</button><button data-group="Plasma">Plasma</button><button data-group="Shop tools">Shop tools</button>
+<details class="suggest"><summary>Request research</summary><div class="request">
 
-
-  .tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-  .tier{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative}
-  .tier.top{border-color:var(--orange);box-shadow:0 0 18px rgba(217,164,65,.18)}
-  .tier .lvl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange2);font-weight:800}
-  .tier h3{font-size:17px;margin:4px 0 2px}
-  .tier .tp{font-size:26px;font-weight:900}
-  .tier .tp small{font-size:13px;color:var(--muted);font-weight:600}
-  .tier p{color:var(--muted);font-size:14px;margin:6px 0 12px}
-  .vote{display:flex;align-items:center;gap:10px}
-  .vote button{background:transparent;border:1.5px solid var(--orange);color:var(--orange2);font-weight:800;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px}
-  .vote button.voted{background:var(--orange);color:#14161a}
-  .vote .count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-  .topbadge{position:absolute;top:-10px;right:14px;background:var(--orange);color:#14161a;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:3px 10px}
-
-  .bucket{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 0;margin-bottom:16px;overflow:hidden}
-  .bucket h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange2);padding:14px 18px 4px}
-  .row{display:flex;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--line)}
-  .row:first-of-type{border-top:none}
-  .rank{font-size:22px;font-weight:900;color:var(--muted);width:30px;text-align:center;flex:none}
-  .row.leader .rank{color:var(--orange)}
-  .row .main{flex:1;min-width:0}
-  .row .name{font-weight:800;font-size:16px}
-  .row .lvl2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange2);font-weight:800}
-  .row .why{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px}
-  .row .price2{font-weight:900;font-size:18px;white-space:nowrap;text-align:right}
-  .row .price2 small{display:block;font-size:11px;color:var(--muted);font-weight:600}
-  .row .buybox{text-align:right;flex:none}
-  .row .buybox button{background:transparent;border:1.5px solid var(--orange);color:var(--orange2);font-weight:800;border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13px;white-space:nowrap}
-  .row .buybox button.voted{background:var(--orange);color:#14161a}
-  .row .count{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
-  .pickbadge{display:inline-block;background:var(--orange);color:#14161a;font-size:10.5px;font-weight:900;letter-spacing:.07em;border-radius:999px;padding:2px 8px;margin-left:0;vertical-align:2px}
-  @media(max-width:560px){.row{flex-wrap:wrap}.row .buybox{margin-left:44px;text-align:left}}
-
-  .request{background:var(--panel);border:1px solid var(--orange);border-radius:14px;padding:20px;margin-bottom:18px}
-  .request h3{font-size:18px;margin-bottom:4px}
-  .request p{color:var(--muted);font-size:14px;margin-bottom:12px}
-  .request .fields{display:flex;flex-wrap:wrap;gap:10px}
-  .request input{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 14px;font-size:15px}
-  .request button{background:var(--orange);border:none;color:#14161a;font-weight:900;border-radius:10px;padding:12px 20px;cursor:pointer;font-size:15px}
-  .request .queued{margin-top:12px;color:var(--green);font-size:14px;font-weight:700}
-  .request ul{margin:10px 0 0 18px;color:var(--muted);font-size:14px}
-
-  .row .buybox a.buy{display:inline-block;background:var(--orange);color:#14161a;font-weight:900;border-radius:999px;padding:7px 16px;text-decoration:none;font-size:13.5px;margin-bottom:6px}
-
-  .search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 16px;font-size:15px;margin-bottom:16px}
-
-  .row img.thumb{width:76px;height:76px;object-fit:cover;border-radius:10px;background:#fff;flex:none;border:1px solid var(--line)}
-  @media(max-width:560px){.row img.thumb{width:60px;height:60px}}
-
-  /* compact buckets */
-  #buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start}
-  .bucket{margin-bottom:0}
-  .bucket h3{padding:10px 14px 2px;font-size:13px}
-  .row{gap:10px;padding:8px 14px}
-  .rank{font-size:16px;width:20px}
-  .row img.thumb{width:48px;height:48px;border-radius:8px}
-  .row .name{font-size:14px}
-  .row .why{font-size:11.5px;line-height:1.35}
-  .row .price2{font-size:15px}
-  .row .buybox button{padding:4px 10px;font-size:12px}
-  .row .buybox a.buy{padding:5px 12px;font-size:12.5px;margin-bottom:4px}
-  .row .count{font-size:11px}
-
-  .logo-wrap{max-width:clamp(184px,28vw,232px);margin:0 auto 14px}
-  header{padding:18px 0 6px}
-  h1{font-size:30px}
-
-
-  /* row restructure: why as bottom fine print */
-  .row{flex-wrap:wrap}
-  .row .main{min-width:150px}
-  .row .why{flex-basis:100%;order:5;font-size:11.5px;line-height:1.45;color:var(--muted);margin-top:2px}
-  .row .price2{margin-left:auto}
-  .row .name,.row .why{overflow-wrap:anywhere}
-  .row .main{min-width:min(150px,100%)}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <h1 class="logo-wrap" id="logoWrap"><img src="gritgrade.svg" alt="GRITGRADE" width="192" height="192" decoding="async"></h1>
-  <div class="kicker">Shop Research · Criteria First</div>
-  
-  <p class="tag"><b>Big shops have a purchasing department. Lean shops have GRITGRADE.</b></p>
-  <p class="byline">Michigan · criteria first, per-unit landed, dated</p>
-  
-  </header>
-
-<h2 id="board">The Board — ranked by purchases</h2>
-<p class="sub">Compare Budget, GRITGRADE Pick and Pro. Purchases set the ranking. The GRITGRADE Pick is our recommendation.</p>
-
-<div class="request">
-  <h3>Request research</h3>
-  <p>The catalog is finite — items a shop regularly repurchases. Nominate one privately. It gets researched only if it passes the gate: regularly repurchased, judged per-unit, criteria writable. Requests are never shown publicly.</p>
+  <p>Save an item to research on this device.</p>
   <div class="fields">
     <input id="reqProduct" type="text" placeholder="Product — e.g. flap discs, soapstone, MIG wire">
     <input id="reqUse" type="text" placeholder="What it's for / must-haves (optional)">
@@ -201,40 +101,55 @@
   </div>
   <div class="queued" id="reqMsg"></div>
   
-</div>
-<input class="search" id="catalogSearch" type="text" placeholder="Search the catalog — gloves, discs, tips…">
-<p style="color:var(--muted);font-size:12.5px;margin-bottom:14px">Buy links may earn GRITGRADE a commission through affiliate programs — that is how the research stays free. Verdicts are written before links exist and never change for a commission. Purchases through tracked links count as votes automatically.</p>
+</div></details></div>
+<header><div class="logo-wrap"><img src="gritgrade-icon.svg" alt="" width="59" height="59"></div><div><h1>GRIT<span>GRADE</span></h1><p>Welding gear &amp; shop supplies</p></div></header>
+<main id="catalog">
+<form role="search"><input id="catalogSearch" type="search" aria-label="Search catalog" placeholder="Search tools and supplies"><button>Search</button></form>
+<div class="bar"><h2 id="title">All products</h2><span id="matches" role="status"></span></div>
+<p class="fine">Unverified prices may exclude tax or shipping. We may earn a commission on purchases.</p>
 <div id="buckets"></div>
-<footer>GRITGRADE. No sponsored verdicts. Prices dated; re-verify before ordering.</footer>
-</div>
-
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('[data-count]').forEach(el=>{
-  const end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
-  const t0=performance.now(),dur=1400;
-  (function tick(t){const p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,3);
-    el.textContent=pre+(end*ease).toFixed(dec)+suf;
-    if(p<1)requestAnimationFrame(tick)})(t0);
-});
+<p id="empty" hidden>No matches. <button data-group="All">Show all products</button></p>
+</main><footer>GRITGRADE · Michigan<br>Confirm the final price with the seller before ordering.</footer></div>
+<script id="order-cost">
+function currentOffer(c,now=Date.now()){
+ if(!c||typeof c.checked!=='string'||!c.terms||!/^[-_A-Za-z0-9]{2,48}$/.test(c.code||'')||!/^https:\/\//.test(c.source||''))return false;
+ const checked=Date.parse(c.checked);
+ return checked<=now && now-checked<7*86400000 && (!c.expires||now<Date.parse(c.expires));
+}
+function orderCost(q){
+ if(!q || (q.condition!=null && typeof q.condition!=='string') || !['item','discount','shipping','fees'].every(k=>Number.isSafeInteger(q[k])&&q[k]>=0)
+    || q.item<=q.discount || !Number.isFinite(q.units)||q.units<=0
+    || !/^\d{5}$/.test(q.zip)||!/^([A-Z]{2})$/.test(q.state)||typeof q.source!=="string"||!q.source.startsWith('https://')||!q.unit||!q.spec||!q.seller||!/^\d{4}-\d\d-\d\d$/.test(q.date)
+    || !['delivery','pickup'].includes(q.mode)||typeof q.evidence!=='string'||!q.evidence.trim())return null;
+ if(!['single','bulk','combined'].includes(q.order)||!Number.isSafeInteger(q.minimum)||q.minimum<0||
+    !Number.isFinite(q.minUnits)||q.minUnits<=0||q.units<q.minUnits||
+    (q.order!=='single'||q.minimum||q.minUnits>1)&&!q.condition?.trim())return null;
+ const subtotal=q.item-q.discount+q.shipping+q.fees;
+ if(q.order==='combined'||q.item-q.discount<q.minimum)return null;
+ const estimated=q.tax==null;
+ if(estimated && (q.state!=='MI'||!Number.isSafeInteger(q.taxable)||q.taxable<0||q.taxable>subtotal))return null;
+ const tax=estimated?Math.round(q.taxable*6/100):q.tax;
+ if(!Number.isSafeInteger(tax)||tax<0)return null;
+ const total=subtotal+tax;
+ if(!Number.isSafeInteger(total)||(!estimated && q.checkout!==total))return null;
+ if(q.coupon){
+  const c=q.coupon;
+  if(!currentOffer(c)||estimated||c.status!=='tested'||!Number.isSafeInteger(c.before)||c.before<=total||
+     c.checked.slice(0,10)!==q.date||Date.now()-Date.parse(c.checked)>=86400000||!q.condition)return null;
+ }
+ return {tax,total,perUnit:total/q.units,estimated};
+}
 </script>
-
-
-
-
-
-
 <script>
 /* Board data — mirrors the hidden sheet columns (category, tier, name, price, unit, why).
    Swap BOARD for a sheet feed later; rendering stays the same. */
 var BOARD=[
  {cat:'Work Gloves',rows:[
-  {id:'gloves:pip',img:'https://ptcleaningsupply.com/cdn/shop/files/pip-39-c122-latex-coated-cottonpoly-gloves-medium-10-gauge-naturalblue-12-pairs-2.jpg?v=1715093092&width=120',url:'https://www.fullsource.com/pip-39-c122/',tier:'Budget',name:'PIP 39-C122',price:1.25,unit:'/ pair',why:'Cotton-blend, smooth latex, abrasion 2. Cheapest honest glove; thinner palm wears faster.'},
-  {id:'gloves:atlas',img:'https://sentrysafetyservices.com/cdn/shop/files/SHOWA_ATLAS_300_1000x1000px_rgb_120x.webp?v=1793211562&width=120',url:'https://sentrysafetyservices.com/products/showa-atlas-300-glovesdozen',tier:'GRITGRADE Pick',name:'Showa Atlas 300',price:1.62,unit:'/ pair',why:'Cotton-blend, crinkle latex, abrasion 4, washable. The fine line: double the abrasion life for 37¢ more.'},
-  {id:'gloves:helix',img:'https://safetygloves.com/cdn/shop/files/1060-Gator-x3_120x.jpg?v=1787325839&width=120',url:'https://safetygloves.com/products/helix-1060',tier:'Pro',name:'HexArmor Helix 1060',price:3.99,unit:'/ pair',why:'Polycotton, wrinkle latex, cut A2. Best feel; 2.5× the GRITGRADE Pick price for comfort, not life.'}]},
+  {id:'gloves:pip',img:'https://ptcleaningsupply.com/cdn/shop/files/pip-39-c122-latex-coated-cottonpoly-gloves-medium-10-gauge-naturalblue-12-pairs-2.jpg?v=1715093092&width=120',url:'https://www.fullsource.com/pip-39-c122/',tier:'Budget',name:'PIP 39-C122',price:1.25,unit:'/ pair',deal:'Sold by the dozen · $14.99 for 12 pairs',why:'One dozen falls short of free shipping. At $14.99 a dozen, seven dozen cost $104.93 before tax.',offer:{code:'FREESHIP',terms:'Free shipping on eligible orders of $99 or more',checked:'2026-12-21T12:00:00-05:00',source:'https://www.fullsource.com/pip-39-c122/'}},
+  {id:'gloves:atlas',img:'https://sentrysafetyservices.com/cdn/shop/files/SHOWA_ATLAS_300_1000x1000px_rgb_120x.webp?v=1793211562&width=120',url:'https://sentrysafetyservices.com/products/showa-atlas-300-glovesdozen',tier:'GRITGRADE Pick',name:'Showa Atlas 300',price:1.62,unit:'/ pair',deal:'Price per pair when buying a dozen',why:'The textured palm gives you extra grip. Confirm the 12-pair price and shipping at checkout. The free shipping minimum is unknown.'},
+  {id:'gloves:helix',img:'https://safetygloves.com/cdn/shop/files/1060-Gator-x3_120x.jpg?v=1787325839&width=120',url:'https://safetygloves.com/products/helix-1060',tier:'Pro',name:'HexArmor Helix 1060',price:3.99,unit:'/ pair',deal:'Free shipping on eligible orders over $75',why:'The thin knit makes it easier to handle small parts. Check shipping if you only need one pair.'}]},
  {cat:'Strip Discs',rows:[
-  {id:'strip:temu',img:'https://i5.walmartimages.com/seo/Strip-Discs-Stripping-Wheel-Angle-Grinder-Clean-And-Paint-Coating-Rust-Welds-Oxidation_fb49df8d-9747-415e-a05e-f134bd58eece.51df5bb3a4e5189580b48ed95731f14b.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF',url:'https://www.temu.com/11pcs-purple-4-4-5-5-inch-multi-specification-rust-and-paint-removal-wheels-perfect-for-metal-wood-fiberglass-easy-surface-preparation-g-606828125611214.html',tier:'GRITGRADE Pick',name:'Temu 9-pack, 4 in black',price:0.90,unit:'/ disc',why:'Stack past $30 for free shipping; confirm 7/8 arbor. Same woven disc wholesalers sell at 6×.'},
+  {id:'strip:temu',img:'https://i5.walmartimages.com/seo/Strip-Discs-Stripping-Wheel-Angle-Grinder-Clean-And-Paint-Coating-Rust-Welds-Oxidation_fb49df8d-9747-415e-a05e-f134bd58eece.51df5bb3a4e5189580b48ed95731f14b.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF',url:'https://www.temu.com/11pcs-purple-4-4-5-5-inch-multi-specification-rust-and-paint-removal-wheels-perfect-for-metal-wood-fiberglass-easy-surface-preparation-g-606828125611214.html',tier:'GRITGRADE Pick',name:'Temu 9-pack, 4 in black',price:0.90,unit:'/ disc',deal:'Free shipping over $30',why:'Check the 7/8-inch arbor before ordering.'},
   {id:'strip:ebayblue',img:'https://i.ebayimg.com/images/g/qmMAAOSwnZ9mOeo9/s-l140.jpg',url:'https://www.ebay.com/itm/357230766184',tier:'Mid',name:'eBay 20-pack blue, 4.5 in',price:1.28,unit:'/ disc',why:'Decent disc, over the $1.10 max. Paying more for a bigger disc most grinders do not need.'},]},
  {cat:'Contact Tips .045',rows:[
   {id:'tips045:usweld',img:'https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG',url:'https://www.ebay.com/itm/185292651229',tier:'GRITGRADE Pick',name:'USWELD T-045 30-pack',price:1.17,unit:'/ tip',why:'$34.99 free shipping. Brand-blind: all tips wear the same, per-tip landed decides.'}]},
@@ -244,48 +159,48 @@ var BOARD=[
   {id:'flap:satc',img:'https://i.ebayimg.com/images/g/qqgAAOSw3iZmSquz/s-l140.jpg',url:'https://www.ebay.com/itm/145786074712',tier:'GRITGRADE Pick',name:'SATC ceramic 20-pack, 40/60 grit',price:1.47,unit:'/ disc',why:'$29.49 free shipping, 149 sold. Red 70% ceramic. 80 grit via separate SATC listing.'},
   {id:'flap:maverick',img:'https://www.maverickabrasives.com/cdn/shop/files/Flap_Disc_kit.png?v=1790724868&width=120',url:'https://www.maverickabrasives.com/products/4-1-2-x-7-8-high-density-ceramic-flap-disc-type-29-36-120-grit',tier:'Pro',name:'Combat Ceramic Shredder HD 10-pack',price:3.50,unit:'/ disc',why:'High-density, ~2x flap material. Life-per-disc play, shipping at checkout.'}]},
  {cat:'Flux-Core Wire .045',rows:[
-  {id:'wire71:weldingmart',img:'https://cdn11.bigcommerce.com/s-zvfd115tfa/images/stencil/160w/products/7910/27968/26153f7bb7634b54b355c66f99a3982f__82000.1790346880.jpg?c=2',url:'https://weldingmart.com/products/lincoln-ed031663-ultracore-71a85-flux-cored-fcaw-s-welding-wire-0-045-in-33-lb-spool',tier:'GRITGRADE Pick',name:'Lincoln UltraCore 71A85 .045, 33 lb — WeldingMart',price:4.84,unit:'/ lb',why:'$159.81/spool, free shipping at 2+ spools. Basket deal: buy two, shipping disappears.'},
+  {id:'wire71:weldingmart',img:'https://cdn11.bigcommerce.com/s-zvfd115tfa/images/stencil/160w/products/7910/27968/26153f7bb7634b54b355c66f99a3982f__82000.1790346880.jpg?c=2',url:'https://weldingmart.com/products/lincoln-ed031663-ultracore-71a85-flux-cored-fcaw-s-welding-wire-0-045-in-33-lb-spool',tier:'GRITGRADE Pick',name:'Lincoln UltraCore 71A85 .045, 33 lb — WeldingMart',price:4.84,unit:'/ lb',deal:'Free shipping takes 2 spools',why:'That’s $319.62 before tax. If you only need one, check the shipping charge first.'},
   {id:'wire71:outfitter',img:'https://cdn11.bigcommerce.com/s-zvfd115tfa/images/stencil/160w/products/7910/27968/26153f7bb7634b54b355c66f99a3982f__82000.1790346880.jpg?c=2',url:'https://www.weldingoutfitter.com/collections/flux-core-gas-shielded-wire?sort_by=price-ascending',tier:'Single Spool',name:'Same wire — WeldingOutfitter',price:5.21,unit:'/ lb',why:'$159.80 + $12 flat shipping = $171.80 landed for one spool.'}]},
  {cat:'Anti-Spatter Spray',rows:[
-  {id:'spatter:weldkleen-gal',img:'https://i5.walmartimages.com/seo/Weld-Kleen-Anti-Splatter-350-Bottle-1-gal-007090_f1714ffd-d002-4c34-bc42-6a2a425c0389.5bfefeee4f16c4a41562f561ea004d45.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF',url:'https://www.ebay.com/itm/334727500317',tier:'GRITGRADE Pick',name:'Weld-Kleen 350, 1 gal — eBay/Zoro',price:0.22,unit:'/ oz',why:'$22.59 + $5.99 ship = $28.58 landed; $0.18/oz inside a $100+ Zoro basket. Water-based, silicone-free, paintable. Decant into a spray bottle; also the wire-spool lube hack.'},
+  {id:'spatter:weldkleen-gal',img:'https://i5.walmartimages.com/seo/Weld-Kleen-Anti-Splatter-350-Bottle-1-gal-007090_f1714ffd-d002-4c34-bc42-6a2a425c0389.5bfefeee4f16c4a41562f561ea004d45.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF',url:'https://www.ebay.com/itm/334727500317',tier:'GRITGRADE Pick',name:'Weld-Kleen 350, 1 gal — eBay/Zoro',price:0.22,unit:'/ oz',deal:'Zoro’s $0.18/oz takes a $100 order',why:'One gallon at $22.59 plus $5.99 shipping comes to $28.58 before tax. Water-based and silicone-free.'},
   {id:'spatter:weldkleen-5gal',img:'https://i5.walmartimages.com/seo/Weld-Aid-Antispatter-5-gal-Bottle-007091_db7add6e-7301-4e51-ab0f-4dfa87a65de3_1.b89a9c66fe6b248cbebe199229b5b731.jpeg?odnHeight=120&odnWidth=120&odnBg=FFFFFF',url:'https://www.walmart.com/ip/19298166',tier:'Bulk',name:'Weld-Kleen 350, 5 gal — Walmart',price:0.16,unit:'/ oz',why:'$103.24 free shipping, cheapest landed per oz anywhere. Years of supply — store where it will not freeze.'}]},
  {cat:'Leather Welding Gloves',rows:[
-  {id:'gauntlet:hf39664',img:'https://www.harborfreight.com/media/catalog/product/3/9/39664_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120',url:'https://www.harborfreight.com/welding-gloves-39664.html',tier:'Budget',name:'Harbor Freight 39664, 14 in',price:7.29,unit:'/ pair',why:'Split cowhide, flannel lining. In-store price — shipping a single pair kills it. Consumable-grade, buy spares.'},
-  {id:'gauntlet:tillman50xl',img:'https://cdn11.bigcommerce.com/s-82xqw/images/stencil/608x608/products/16213/36942/956L_Thirds_500px__37932.1688425935.jpg?c=2&width=120',url:'https://www.weldingsuppliesfromioc.com/products/tillman-50-top-grain-cowhide-mig-welding-gloves?variant=46439555039519',tier:'GRITGRADE Pick',name:'Tillman 50XL top/split cowhide, XL — IOC',price:23.99,unit:'/ pair',why:'The shop glove: universal TIG+MIG, comfortable, flexible, XL shrinks to your fingers. 4 pairs = $95.96, free shipping $75+. Cyberweld 5 pairs = $22.40/pair in $99+ basket.'},
-  {id:'gauntlet:tillman750',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/gloves-tillman-premium-elkskin-stick-welding-gloves-750-1230937408.jpg?v=1775094370&width=120',url:'https://store.cyberweld.com/products/tillman-premium-elkskin-leather-stick-welding-gloves-750',tier:'Pro',name:'Tillman 750 elkskin, 14 in — Cyberweld',price:32.00,unit:'/ pair',why:'Elkskin stays soft after heat where cowhide stiffens. Free shipping in a $99+ basket; eBay sold reality $22-28 if patient.'}]},{cat:'Work Boots',rows:[{id:'boots:keen-simon',img:'https://shop.simon.com/cdn/shop/files/428f133e804a4f49b857f04a0e324659_1800x1800.jpg?v=1796217519&width=120',url:'https://shop.simon.com/products/mens-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown?variant=68183954915388',tier:'Budget',name:'KEEN Mt Vernon MET 1016166, 13 Wide — ShopSimon',price:171.95,unit:'/ pair',why:'$167 + ~$4.95 shipping estimated, final sale. Cheapest exact 13 Wide found; confirm shipping at checkout.'},{id:'boots:keen-snagged',img:'https://snaggedandbagged.com/cdn/shop/files/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown-1.jpg?v=1796140405&width=120',url:'https://snaggedandbagged.com/products/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown?variant=68224276496657',tier:'GRITGRADE Pick',name:'KEEN Mt Vernon MET 1016166, 13 2E — Snagged & Bagged',price:175.00,unit:'/ pair',why:'$170 + $5 flat shipping, verified landed, new with tags, final sale. Only makes sense because the fit is known.'},{id:'boots:keen-chets',img:'https://snaggedandbagged.com/cdn/shop/files/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown-1.jpg?v=1796140405&width=120',url:'https://chetsshoes.com/products.php?productId=178&setCurrencyId=1&sku=887194865994',tier:'Pro',name:'KEEN Mt Vernon MET 1016166 — Chet Shoes',price:235.00,unit:'/ pair',why:'Full MSRP, free shipping $100+, 30-day exchange. Width/per-size stock unverified — check 13 EE before ordering.'}]},
+  {id:'gauntlet:hf39664',img:'https://www.harborfreight.com/media/catalog/product/3/9/39664_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120',url:'https://www.harborfreight.com/welding-gloves-39664.html',tier:'Budget',name:'Harbor Freight 39664, 14 in',price:7.29,unit:'/ pair',deal:'In-store price for one pair',why:'Split cowhide with a flannel lining. If you order online, check shipping and tax before comparing prices.'},
+  {id:'gauntlet:tillman50xl',img:'https://cdn11.bigcommerce.com/s-82xqw/images/stencil/608x608/products/16213/36942/956L_Thirds_500px__37932.1688425935.jpg?c=2&width=120',url:'https://www.weldingsuppliesfromioc.com/products/tillman-50-top-grain-cowhide-mig-welding-gloves?variant=46439555039519',tier:'GRITGRADE Pick',name:'Tillman 50XL top/split cowhide, XL — IOC',price:23.99,unit:'/ pair',deal:'Free shipping on orders over $75',why:'We like the flexibility for TIG and MIG. One pair is listed at $23.99 before shipping and tax. Four pairs clear the minimum at $95.96 before tax.'},
+  {id:'gauntlet:tillman750',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/gloves-tillman-premium-elkskin-stick-welding-gloves-750-1230937408.jpg?v=1775094370&width=120',url:'https://store.cyberweld.com/products/tillman-premium-elkskin-leather-stick-welding-gloves-750',tier:'Pro',name:'Tillman 750 elkskin, 14 in — Cyberweld',price:32.00,unit:'/ pair',deal:'Free shipping on orders over $99',why:'Elkskin stays soft after heat. One pair at $32 falls short of free shipping.'}]},{cat:'Work Boots',rows:[{id:'boots:keen-simon',img:'https://shop.simon.com/cdn/shop/files/428f133e804a4f49b857f04a0e324659_1800x1800.jpg?v=1796217519&width=120',url:'https://shop.simon.com/products/mens-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown?variant=68183954915388',tier:'Budget',name:'KEEN Mt Vernon MET 1016166, 13 Wide — ShopSimon',price:171.95,unit:'/ pair',why:'$167 + ~$4.95 shipping estimated, final sale. Cheapest exact 13 Wide found; confirm shipping at checkout.'},{id:'boots:keen-snagged',img:'https://snaggedandbagged.com/cdn/shop/files/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown-1.jpg?v=1796140405&width=120',url:'https://snaggedandbagged.com/products/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown?variant=68224276496657',tier:'GRITGRADE Pick',name:'KEEN Mt Vernon MET 1016166, 13 2E — Snagged & Bagged',price:175.00,unit:'/ pair',why:'$170 + $5 flat shipping, verified landed, new with tags, final sale. Only makes sense because the fit is known.'},{id:'boots:keen-chets',img:'https://snaggedandbagged.com/cdn/shop/files/keen-men-s-mt-vernon-steel-toe-met-guard-waterproof-work-boot-in-brown-1.jpg?v=1796140405&width=120',url:'https://chetsshoes.com/products.php?productId=178&setCurrencyId=1&sku=887194865994',tier:'Pro',name:'KEEN Mt Vernon MET 1016166 — Chet Shoes',price:235.00,unit:'/ pair',deal:'One pair clears the $100 shipping minimum',why:'Check the size and width before ordering.'}]},
  {cat:'TIG Tungsten 3/32',rows:[
   {id:'tungsten:patriot',img:'https://i.ebayimg.com/images/g/hBcAAOSwnihd5~uP/s-l140.jpg',url:'https://www.ebay.com/itm/227491375544',tier:'GRITGRADE Pick',name:'Patriot WL20 3/32 x 7 in, 10-pack — eBay',price:3.90,unit:'/ rod',why:'$38.99 free shipping, 561 sold. Cheapest true WL20 landed anywhere; point-holding is the open shop question.'},
   {id:'tungsten:midwest',img:'https://cdn.shopify.com/s/files/1/0663/7286/2054/files/all_colors_electrodes_arch__91750.jpg?v=1776427374&width=120',url:'https://www.ebay.com/itm/172363955804',tier:'Pro',name:'Midwest Tungsten WL20 3/32 x 7 in, 10-pack — eBay',price:6.00,unit:'/ rod',why:'$59.99 free shipping via their eBay store, 2,181 sold. The trusted-brand lane; never buy it solo direct.'}]},
  {cat:'TIG Cups + Gas Lens',rows:[
-  {id:'cups:ck10n47',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/alumina_nozzles_3_32092960-affa-4d68-904e-82b2aacbaee6.jpg?v=1692909110&width=120',url:'https://www.weldingsuppliesfromioc.com/products/ck-alumina-nozzle-cup-size-7-for-17-18-26-torches-pkg-10-10n47',tier:'GRITGRADE Pick',name:'CK alumina #7 standard fit, 10-pack — IOC',price:1.00,unit:'/ cup',why:'Genuine CK 10N47 for 17/18/26 at import money, in a $75+ basket. #6 and #8 same price; stack all three sizes.'},
-  {id:'cups:primeweld-stubby',img:'https://cdn.shopify.com/s/files/1/0015/9829/2056/products/A030_StubbyKit_03.jpg?v=1675886320&width=120',url:'https://primeweld.com/products/stubby-kit',tier:'Pro',name:'PrimeWeld stubby gas lens kit 17/18/26',price:64.99,unit:'/ kit',why:'Complete stubby system: lenses, collets, #5-8 cups, caps, plus three WL20 rods. Free shipping over $100.'}]},
+  {id:'cups:ck10n47',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/alumina_nozzles_3_32092960-affa-4d68-904e-82b2aacbaee6.jpg?v=1692909110&width=120',url:'https://www.weldingsuppliesfromioc.com/products/ck-alumina-nozzle-cup-size-7-for-17-18-26-torches-pkg-10-10n47',tier:'GRITGRADE Pick',name:'CK alumina #7 standard fit, 10-pack — IOC',price:1.00,unit:'/ cup',deal:'Free shipping on orders over $75',why:'One 10-pack comes to $10 before shipping and tax. Fits 17, 18 and 26 torches.'},
+  {id:'cups:primeweld-stubby',img:'https://cdn.shopify.com/s/files/1/0015/9829/2056/products/A030_StubbyKit_03.jpg?v=1675886320&width=120',url:'https://primeweld.com/products/stubby-kit',tier:'Pro',name:'PrimeWeld stubby gas lens kit 17/18/26',price:64.99,unit:'/ kit',deal:'Free shipping over $100',why:'This $64.99 kit falls short on its own. Includes lenses, collets, cups, caps and three rods.'}]},
  {cat:'Plasma Cutters',rows:[
   {id:'plasma:hf65',img:'https://www.harborfreight.com/media/catalog/product/cache/87bb6fe55719635edbf9f739e6fd104e/5/8/58895_W3.jpg?auto=webp&width=68&height=68&canvas=68,68&fit=bounds',url:'https://www.harborfreight.com/65-amp-plasma-cutter-58895.html',tier:'Budget',name:'Titanium 65A — Harbor Freight',price:999.99,unit:'',why:'New, in stock Bay City pickup, cuts to 1-3/16 in on paper. Consumable ecosystem and life are the risk vs Hypertherm.'},
-  {id:'plasma:45xp',img:'https://i.ebayimg.com/images/g/DgcAAeSwxiprA9ag/s-l140.webp',url:'https://www.ebay.com/itm/147693775725',tier:'GRITGRADE Pick',name:'Used Hypertherm Powermax 45 XP — eBay',price:1600.00,unit:' landed',why:'Free shipping, 30-day returns, seller pays return shipping. Gouging, long life, cheap consumables — not 1-in production. Confirm hand vs machine torch before buying.'},
+  {id:'plasma:45xp',img:'https://i.ebayimg.com/images/g/DgcAAeSwxiprA9ag/s-l140.webp',url:'https://www.ebay.com/itm/147693775725',tier:'GRITGRADE Pick',name:'Used Hypertherm Powermax 45 XP — eBay',price:1600.00,unit:'',why:'Free shipping, 30-day returns, seller pays return shipping. Gouging, long life, cheap consumables — not 1-in production. Confirm hand vs machine torch before buying.'},
   {id:'plasma:85sync',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/welders-hypertherm-powermax85-sync-plasma-cutter-w-75-degree-handheld-torch-1205646437.jpg?v=1763556243&width=120',url:'https://store.cyberweld.com/products/hypertherm-powermax85-sync-plasma-cutter-w-75-degree-handheld-torch',tier:'Pro',name:'Powermax85 SYNC hand torch — Cyberweld',price:5500.00,unit:'',why:'Comfortable 1-in recommended cut, 6-yr warranty. Table-ready CPC machine torch $5,750. Shipping at checkout.'}]},
  {cat:'Plasma Consumables',rows:[
   {id:'plasmacons:aftermarket',img:'https://i.ebayimg.com/images/g/ueAAAeSwhYVqFqDa/s-l140.webp',url:'https://www.ebay.com/itm/117499149625',tier:'GRITGRADE Pick',name:'Duramax 45 XP aftermarket sets, 20-pack — eBay',price:3.19,unit:'/ set',why:'$63.87 landed for 20 electrode+nozzle sets, US stock, free returns. Table and gouging work.'},
   {id:'plasmacons:ce',img:'https://i.ebayimg.com/images/g/~UIAAOSw11Ng9njh/s-l140.webp',url:'https://www.ebay.com/itm/124817922742?var=425866729801',tier:'Budget',name:'Chicago Electric 95136 kit, 20 sets — eBay',price:3.00,unit:'/ set',why:'$59.99 free shipping, 622 sold. Only if the shop unit is a 95136 — other models do not fit.'},
-  {id:'plasmacons:genuine',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/2.png?v=1665416167&width=120',url:'https://bakersgas.com/products/hypertherm-220842',tier:'Pro',name:'Genuine Hypertherm 220842 + 220941 — Bakers Gas',price:19.45,unit:'/ set',why:'5-packs pre-shipping, $18.41/set in 25-packs. Critical cuts; stack in a basket.'}]},
+  {id:'plasmacons:genuine',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/2.png?v=1665416167&width=120',url:'https://bakersgas.com/products/hypertherm-220842',tier:'Pro',name:'Genuine Hypertherm 220842 + 220941 — Bakers Gas',price:19.45,unit:'/ set',deal:'$18.41 per set takes a 25-pack',why:'The price above is for a five-pack, before shipping.'}]},
  {cat:'Wire Wheels 4.5 in',rows:[
   {id:'wirewheel:hf',img:'https://www.harborfreight.com/media/catalog/product/7/3/73035_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=68&width=68&canvas=68:68',url:'https://www.harborfreight.com/4-12-in-twist-knot-carbon-steel-wire-wheel-73035.html',tier:'Budget',name:'Hercules 4-1/2 twist knot — Harbor Freight',price:8.99,unit:' pickup',why:'True 4.5 in, 12,500 RPM, in stock locally.'},
-  {id:'wirewheel:benchmark',img:'https://cdn.shopify.com/s/files/1/1592/5457/products/TOP_706a9378-054e-4f26-8e6a-5d0ddd8ec95c.png?v=1738254259&width=120',url:'https://benchmarkabrasives.com/products/4-1-2-standard-twist-knot-wire-wheel-carbon-steel',tier:'Mid',name:'Benchmark 4-1/2 twist knot carbon',price:10.49,unit:'/ wheel',why:'In a $100+ free-shipping basket with discs and tips. .020 carbon, 5/8-11.'},
-  {id:'wirewheel:wolverine',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/abrasives-weiler-wolverine-stringer-bead-wheel-4-steel-36218-1240699304.jpg?v=1779919152&width=120',url:'https://store.cyberweld.com/products/weiler-wolverine-stringer-bead-wheel-4-steel-36218',tier:'GRITGRADE Pick',name:'Weiler Wolverine stringer 4 in 36218 — Cyberweld',price:14.10,unit:'/ wheel',why:'In a $99+ basket; $13.69 at Zoro in a $50+ basket. Proven brand, 32-knot .020.'},
-  {id:'wirewheel:roughneck',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/abrasives-weiler-roughneck-jr-stringer-bead-wheel-4-1-2-steel-13232-1264963065.jpg?v=1793130429&width=120',url:'https://store.cyberweld.com/products/weiler-roughneck-jr-stringer-bead-wheel-4-1-2-steel-13232',tier:'Pro',name:'Weiler Roughneck Jr 4-1/2 stringer — Cyberweld',price:25.50,unit:'/ wheel',why:'True 4.5-in premium in a $99+ basket.'}]}
-,{cat:'Soapstone + Chalk',rows:[{id:'soap:hobart7',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-flat-soapstone-refills-770088-1232513112.jpg?v=1776289509&width=120',url:'https://store.cyberweld.com/products/hobart-flat-soapstone-refills-770088',tier:'Budget',name:'Hobart Flat Soapstone Refills 770088 — 7-pack (Cyberweld)',price:0.19,unit:'/ stick · 99+ basket',why:'1.35/pack flat in over-99 free-ship basket; dims not stated; small pack stacks as filler.'},{id:'soap:uniweld144',img:'https://www.zoro.com/static/cms/product/large/Z266stfo5oy.JPG',url:'https://www.zoro.com/uniweld-flat-soapstone-marker-12-in-w-x-5-in-l-pk144-ssflat/i/G1388091/',tier:'GRITGRADE Pick',name:'Uniweld Flat Soapstone SSFLAT — 144-pack (Zoro)',price:0.20,unit:'/ stick · 50+ basket',why:'28.85/144 flat 1/2x5 in; free ship over 50 signed in, 2 packs crosses; few breakage in reviews.'},{id:'soap:best144',img:'https://i.ebayimg.com/images/g/H28AAOSwrUNm~KLt/s-l140.webp',url:'https://www.ebay.com/itm/920201439843',tier:'Mid',name:'Best Welds FL-5 Flat Soapstone — 144-pack (eBay)',price:0.22,unit:'/ stick',why:'31.99 free ship, no basket needed; flat 5x1/2x3/16 in, new-open box, 5 available; sold floor 27.95 on Dec 12.'},{id:'soap:holder-hobart',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-flat-soapstone-holder-w-refills-770087-1209714635.jpg?v=1764705602&width=120',url:'https://store.cyberweld.com/products/hobart-flat-soapstone-holder-w-refills-770087',tier:'Mid',name:'Hobart Flat Soapstone Holder 770087 + refills (Cyberweld)',price:3.05,unit:' holder · 99+ basket',why:'Adjustable flat holder with 4 refills in over-99 basket; retention to test vs Wypo SP400-1 at 3.70.'},{id:'soap:markal144',img:'https://www.zoro.com/static/cms/product/large/Z2m6stfo5oy.JPG',url:'https://www.zoro.com/markal-soapstone-marker-flat-12-in-d-pk144-80129/i/G3208992/',tier:'Pro',name:'Markal Flat Soapstone 80129 — 144-pack (Zoro)',price:0.38,unit:'/ stick · 50+ basket',why:'54.39/144 crosses 50 alone; flat 5x1/2x3/16 in named spec.'}]},{cat:'Paint Markers — Silver/White',rows:[{id:'paint:bluedemon-black',img:'https://cdn.shopify.com/s/files/1/0076/3133/9593/files/BLACK-MARKER.png?v=1763569310&width=120',url:'https://www.easternweldingsupply.com/products/blue-demon-bdipm',tier:'Budget',name:'Blue Demon Industrial Paint Marker Black — 12-pack (Eastern)',price:2.55,unit:'/ marker · 75+ basket',why:'30.58/12 black permanent, 1/8 in mark, in over-75 free-ship basket.'},{id:'paint:bluedemon-white',img:'https://cdn.shopify.com/s/files/1/0076/3133/9593/files/BLACK-MARKER.png?v=1763569310&width=120',url:'https://www.easternweldingsupply.com/products/blue-demon-bdipm',tier:'Budget',name:'Blue Demon Industrial Paint Marker White — 12-pack (Eastern)',price:2.73,unit:'/ marker · 75+ basket',why:'32.80/12 white, 1/8 in mark, in over-75 basket; seller photo shows black variant.'},{id:'paint:markal-silver96967',img:'https://i.ebayimg.com/images/g/cekAAeSwUFNnrjTZ/s-l140.webp',url:'https://www.ebay.com/itm/205288750556',tier:'GRITGRADE Pick',name:'Markal 96967 Silver Paint Marker — 12-pack (eBay)',price:3.00,unit:'/ marker',why:'35.99 free ship; medium tip silver for dark steel, no basket needed.'},{id:'paint:markal-white96820',img:'https://i.ebayimg.com/images/g/qeAAAOSw~hhnw6fY/s-l140.webp',url:'https://www.ebay.com/itm/267601553624',tier:'Mid',name:'Markal Valve Action White 96820 — 12-pack (eBay)',price:3.08,unit:'/ marker',why:'36.99 free ship; white valve-action, tip size not stated in listing.'},{id:'paint:hobart-white',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-white-paint-marker-770222-1232513113.jpg?v=1797427489&width=120',url:'https://store.cyberweld.com/products/hobart-white-paint-marker-770222',tier:'Pro',name:'Hobart White Paint Marker 770222 (Cyberweld)',price:5.40,unit:'/ marker · 99+ basket',why:'Single valve-action white in over-99 basket; tip size not stated; convenience price.'}]},{cat:'Magnets + Clamps',rows:[{id:'mag:clamp-ebay5',img:'https://i.ebayimg.com/images/g/t-EAAeSwi69p4bw6/s-l140.webp',url:'https://www.ebay.com/itm/206215314458',tier:'Budget',name:'Generic 11 in Locking C-Clamp Swivel Pad — 5-pack (eBay)',price:5.81,unit:'/ each',why:'29.03 free ship for 5; swivel pads, jaw opening not stated; quality gamble vs Bremen.'},{id:'mag:berger35',img:'https://www.harborfreight.com/media/catalog/product/6/3/63798_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120',url:'https://www.harborfreight.com/35-lb-rated-4-34-in-heavy-duty-welding-magnet-63798.html',tier:'Budget',name:'Berger 4-3/4 in Arrow Welding Magnet 35-lb claim (Harbor Freight)',price:8.99,unit:' pickup',why:'Bay City pickup; 45/90/135 arrow, pull claim is marketing; true-90 and spatter clean-off to test.'},{id:'mag:hobart-xl',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-magnetic-welding-holder-size-xl-770064-1257148530.jpg?v=1788564790&width=120',url:'https://store.cyberweld.com/products/hobart-magnetic-welding-holder-size-xl-770064',tier:'GRITGRADE Pick',name:'Hobart XL Arrow Magnetic Holder 770064 (Cyberweld)',price:11.90,unit:'/ each · 99+ basket',why:'75-lb claim, 45/90/135, in over-99 basket; brand build over no-name arrows.'},{id:'mag:bremen11',img:'https://www.harborfreight.com/media/catalog/product/6/3/63865_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120',url:'https://www.harborfreight.com/11-in-swivel-pad-c-clamp-locking-pliers-63865.html',tier:'Mid',name:'Bremen 11 in Swivel Pad Locking C-Clamp (Harbor Freight)',price:15.99,unit:' pickup',why:'Bay City pickup, in stock; swivel pads, jaw opening not stated on product page.'},{id:'mag:stronghand-msa46hd',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/MSA46-HD_1.jpg?v=1724692793&width=120',url:'https://www.weldingsuppliesfromioc.com/products/strong-hand-tools-4-3-8-in-heavy-duty-adjust-o-magnet-square-msa46-hd',tier:'Mid',name:'Strong Hand MSA46-HD On/Off Magnet Square (IOC)',price:36.99,unit:'/ each · 75+ basket',why:'Switchable on/off, 90-lb claim, 45/90; off to clean spatter; in over-75 basket.'},{id:'mag:magswitch-mini',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-magswitch-mini-angle-welding-magnet-8100352-1211425875.jpg?v=1765922048&width=120',url:'https://store.cyberweld.com/products/magswitch-mini-angle-welding-magnet-8100352',tier:'Pro',name:'Magswitch Mini Angle 8100352 Switchable Magnet (Cyberweld)',price:38.95,unit:'/ each · 99+ basket',why:'On/off, 80-lb claim, 75/90/105; in over-99 basket, eBay floor 46.49 landed with no basket.'}]},
+  {id:'wirewheel:benchmark',img:'https://cdn.shopify.com/s/files/1/1592/5457/products/TOP_706a9378-054e-4f26-8e6a-5d0ddd8ec95c.png?v=1738254259&width=120',url:'https://benchmarkabrasives.com/products/4-1-2-standard-twist-knot-wire-wheel-carbon-steel',tier:'Mid',name:'Benchmark 4-1/2 twist knot carbon',price:10.49,unit:'/ wheel',deal:'Free shipping starts at $100',why:'One wheel falls short. Check shipping if that’s all you need.'},
+  {id:'wirewheel:wolverine',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/abrasives-weiler-wolverine-stringer-bead-wheel-4-steel-36218-1240699304.jpg?v=1779919152&width=120',url:'https://store.cyberweld.com/products/weiler-wolverine-stringer-bead-wheel-4-steel-36218',tier:'GRITGRADE Pick',name:'Weiler Wolverine stringer 4 in 36218 — Cyberweld',price:14.10,unit:'/ wheel',deal:'Free shipping on orders over $99',why:'Zoro listed $13.69 with a $50 order. Check both shipping charges for a single wheel.'},
+  {id:'wirewheel:roughneck',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/abrasives-weiler-roughneck-jr-stringer-bead-wheel-4-1-2-steel-13232-1264963065.jpg?v=1793130429&width=120',url:'https://store.cyberweld.com/products/weiler-roughneck-jr-stringer-bead-wheel-4-1-2-steel-13232',tier:'Pro',name:'Weiler Roughneck Jr 4-1/2 stringer — Cyberweld',price:25.50,unit:'/ wheel',deal:'Free shipping on orders over $99',why:'One wheel is below the minimum. Check shipping before buying.'}]}
+,{cat:'Soapstone + Chalk',rows:[{id:'soap:hobart7',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-flat-soapstone-refills-770088-1232513112.jpg?v=1776289509&width=120',url:'https://store.cyberweld.com/products/hobart-flat-soapstone-refills-770088',tier:'Budget',name:'Hobart Flat Soapstone Refills 770088 — 7-pack (Cyberweld)',price:0.19,unit:'/ stick',deal:'Free shipping over $99',why:'The seven-pack costs $1.35 before shipping and tax. Best added to an order you already need.'},{id:'soap:uniweld144',img:'https://www.zoro.com/static/cms/product/large/Z266stfo5oy.JPG',url:'https://www.zoro.com/uniweld-flat-soapstone-marker-12-in-w-x-5-in-l-pk144-ssflat/i/G1388091/',tier:'GRITGRADE Pick',name:'Uniweld Flat Soapstone SSFLAT — 144-pack (Zoro)',price:0.20,unit:'/ stick',deal:'Free shipping over $50 when signed in',why:'One pack costs $28.85. Two clear the minimum at $57.70 before tax.'},{id:'soap:best144',img:'https://i.ebayimg.com/images/g/H28AAOSwrUNm~KLt/s-l140.webp',url:'https://www.ebay.com/itm/920201439843',tier:'Mid',name:'Best Welds FL-5 Flat Soapstone — 144-pack (eBay)',price:0.22,unit:'/ stick',why:'31.99 free ship, no basket needed; flat 5x1/2x3/16 in, new-open box, 5 available; sold floor 27.95 on Dec 12.'},{id:'soap:holder-hobart',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-flat-soapstone-holder-w-refills-770087-1209714635.jpg?v=1764705602&width=120',url:'https://store.cyberweld.com/products/hobart-flat-soapstone-holder-w-refills-770087',tier:'Mid',name:'Hobart Flat Soapstone Holder 770087 + refills (Cyberweld)',price:3.05,unit:' holder',deal:'Free shipping on orders over $99',why:'Includes four refills. Check shipping if buying just the holder.'},{id:'soap:markal144',img:'https://www.zoro.com/static/cms/product/large/Z2m6stfo5oy.JPG',url:'https://www.zoro.com/markal-soapstone-marker-flat-12-in-d-pk144-80129/i/G3208992/',tier:'Pro',name:'Markal Flat Soapstone 80129 — 144-pack (Zoro)',price:0.38,unit:'/ stick',deal:'One pack clears the $50 minimum',why:'You’ll spend $54.39 before tax for 144 sticks.'}]},{cat:'Paint Markers — Silver/White',rows:[{id:'paint:bluedemon-black',img:'https://cdn.shopify.com/s/files/1/0076/3133/9593/files/BLACK-MARKER.png?v=1763569310&width=120',url:'https://www.easternweldingsupply.com/products/blue-demon-bdipm',tier:'Budget',name:'Blue Demon Industrial Paint Marker Black — 12-pack (Eastern)',price:2.55,unit:'/ marker',deal:'Free shipping over $75',why:'One dozen costs $30.58. It takes three packs to qualify on markers alone.'},{id:'paint:bluedemon-white',img:'https://cdn.shopify.com/s/files/1/0076/3133/9593/files/BLACK-MARKER.png?v=1763569310&width=120',url:'https://www.easternweldingsupply.com/products/blue-demon-bdipm',tier:'Budget',name:'Blue Demon Industrial Paint Marker White — 12-pack (Eastern)',price:2.73,unit:'/ marker',deal:'Price assumes an order over $75',why:'One dozen costs $32.80. Select white even if the photo shows black.'},{id:'paint:markal-silver96967',img:'https://i.ebayimg.com/images/g/cekAAeSwUFNnrjTZ/s-l140.webp',url:'https://www.ebay.com/itm/205288750556',tier:'GRITGRADE Pick',name:'Markal 96967 Silver Paint Marker — 12-pack (eBay)',price:3.00,unit:'/ marker',why:'35.99 free ship; medium tip silver for dark steel, no basket needed.'},{id:'paint:markal-white96820',img:'https://i.ebayimg.com/images/g/qeAAAOSw~hhnw6fY/s-l140.webp',url:'https://www.ebay.com/itm/267601553624',tier:'Mid',name:'Markal Valve Action White 96820 — 12-pack (eBay)',price:3.08,unit:'/ marker',why:'36.99 free ship; white valve-action, tip size not stated in listing.'},{id:'paint:hobart-white',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-white-paint-marker-770222-1232513113.jpg?v=1797427489&width=120',url:'https://store.cyberweld.com/products/hobart-white-paint-marker-770222',tier:'Pro',name:'Hobart White Paint Marker 770222 (Cyberweld)',price:5.40,unit:'/ marker',deal:'Free shipping on orders over $99',why:'Check shipping on a single marker. Tip size isn’t listed.'}]},{cat:'Magnets + Clamps',rows:[{id:'mag:clamp-ebay5',img:'https://i.ebayimg.com/images/g/t-EAAeSwi69p4bw6/s-l140.webp',url:'https://www.ebay.com/itm/206215314458',tier:'Budget',name:'Generic 11 in Locking C-Clamp Swivel Pad — 5-pack (eBay)',price:5.81,unit:'/ each',why:'29.03 free ship for 5; swivel pads, jaw opening not stated; quality gamble vs Bremen.'},{id:'mag:berger35',img:'https://www.harborfreight.com/media/catalog/product/6/3/63798_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120',url:'https://www.harborfreight.com/35-lb-rated-4-34-in-heavy-duty-welding-magnet-63798.html',tier:'Budget',name:'Berger 4-3/4 in Arrow Welding Magnet 35-lb claim (Harbor Freight)',price:8.99,unit:' pickup',why:'Bay City pickup; 45/90/135 arrow, pull claim is marketing; true-90 and spatter clean-off to test.'},{id:'mag:hobart-xl',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-hobart-magnetic-welding-holder-size-xl-770064-1257148530.jpg?v=1788564790&width=120',url:'https://store.cyberweld.com/products/hobart-magnetic-welding-holder-size-xl-770064',tier:'GRITGRADE Pick',name:'Hobart XL Arrow Magnetic Holder 770064 (Cyberweld)',price:11.90,unit:'/ each',deal:'Free shipping on orders over $99',why:'Check shipping for one holder. Rated at 75 lb with 45°, 90° and 135° angles.'},{id:'mag:bremen11',img:'https://www.harborfreight.com/media/catalog/product/6/3/63865_W3.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=120&width=120&canvas=120:120',url:'https://www.harborfreight.com/11-in-swivel-pad-c-clamp-locking-pliers-63865.html',tier:'Mid',name:'Bremen 11 in Swivel Pad Locking C-Clamp (Harbor Freight)',price:15.99,unit:' pickup',why:'Bay City pickup, in stock; swivel pads, jaw opening not stated on product page.'},{id:'mag:stronghand-msa46hd',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/MSA46-HD_1.jpg?v=1724692793&width=120',url:'https://www.weldingsuppliesfromioc.com/products/strong-hand-tools-4-3-8-in-heavy-duty-adjust-o-magnet-square-msa46-hd',tier:'Mid',name:'Strong Hand MSA46-HD On/Off Magnet Square (IOC)',price:36.99,unit:'/ each',deal:'Price assumes an order over $75',why:'Switch it off to clean off spatter. One square falls short of the minimum.'},{id:'mag:magswitch-mini',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/hand-tools-magswitch-mini-angle-welding-magnet-8100352-1211425875.jpg?v=1765922048&width=120',url:'https://store.cyberweld.com/products/magswitch-mini-angle-welding-magnet-8100352',tier:'Pro',name:'Magswitch Mini Angle 8100352 Switchable Magnet (Cyberweld)',price:38.95,unit:'/ each',deal:'Free shipping on orders over $99',why:'For one magnet, compare the total with shipping against the $46.49 eBay offer.'}]},
  {cat:'Safety Glasses — Clear',rows:[
   {id:'glasses:intruder',img:'https://i.ebayimg.com/images/g/-YsAAeSwguZqk0sS/s-l500.webp',url:'https://www.ebay.com/itm/327332626009',tier:'Budget',name:'Pyramex Intruder S4110S clear, 12-pack — eBay',price:0.83,unit:'/ pair',why:'$9.99 free shipping. Z87+ scratch-resistant, NO anti-fog — cheapest honest dozen, fog is the trade.'},
-  {id:'glasses:benchmark',img:'https://cdn.shopify.com/s/files/1/1592/5457/files/ANGLE_3d90d013-af0f-45ee-ac4f-c648119fa679.png?v=1738253550&width=120',url:'https://benchmarkabrasives.com/products/safety-glasses-ansi-certifed',tier:'Budget Anti-Fog',name:'Benchmark Wraparound clear anti-fog',price:1.77,unit:'/ pair',why:'Z87+ anti-fog hard-coat. Only in a $100+ Benchmark basket — solo shipping kills it.'},
+  {id:'glasses:benchmark',img:'https://cdn.shopify.com/s/files/1/1592/5457/files/ANGLE_3d90d013-af0f-45ee-ac4f-c648119fa679.png?v=1738253550&width=120',url:'https://benchmarkabrasives.com/products/safety-glasses-ansi-certifed',tier:'Budget Anti-Fog',name:'Benchmark Wraparound clear anti-fog',price:1.77,unit:'/ pair',deal:'Price assumes a $100 order',why:'The anti-fog coating is handy under a hood. Shipping can erase the savings on one pair.'},
   {id:'glasses:ztek',img:'https://i.ebayimg.com/images/g/kuYAAOSwg3FUgdoH/s-l500.webp',url:'https://www.ebay.com/itm/281388124791',tier:'GRITGRADE Pick',name:'Pyramex Ztek S2510ST clear anti-fog, 6-pack — eBay',price:1.97,unit:'/ pair',why:'$11.80 free shipping, 1,272 sold. Verified Z87+ anti-fog at disposable money.'},
-  {id:'glasses:miller',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/272187.jpg?v=1692908779&width=120',url:'https://store.cyberweld.com/products/miller-classic-clear-safety-glasses-272187',tier:'Pro',name:'Miller Classic 272187 clear anti-fog — Cyberweld',price:4.35,unit:'/ pair',why:'Z87.1+ anti-fog, hood-fit claim. Add-on price inside a $99+ basket only.'}]},
+  {id:'glasses:miller',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/272187.jpg?v=1692908779&width=120',url:'https://store.cyberweld.com/products/miller-classic-clear-safety-glasses-272187',tier:'Pro',name:'Miller Classic 272187 clear anti-fog — Cyberweld',price:4.35,unit:'/ pair',deal:'Free shipping on orders over $99',why:'Check shipping on one pair. Anti-fog lenses fit under a welding hood.'}]},
  {cat:'Respirators — Under-Hood',rows:[
   {id:'resp:7502ebay',img:'https://i.ebayimg.com/images/g/WcEAAeSwR0lq-ixs/s-l500.webp',url:'https://www.ebay.com/itm/407365494426',tier:'Budget',name:'3M 7502 silicone, medium, mask only — eBay',price:19.75,unit:'/ mask',why:'Free shipping, no filters. Cheapest genuine silicone 7500; add a 2091 pair and ready is $27.84.'},
-  {id:'resp:miller',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/294962LPR-100GenIIM-LRF_52d7ed92-cb8d-4a2c-8484-65da26ee61e8.jpg?v=1736360206&width=120',url:'https://www.weldingsuppliesfromioc.com/products/miller-gen-ii-lpr-100-half-mask-respirator-with-p100-filters-medium-large-294962',tier:'GRITGRADE Pick',name:'Miller LPR-100 Gen II M/L 294962 kit — IOC',price:33.99,unit:'/ kit',why:'Mask + plain P100 pair, extreme low-profile for under a hood. $75+ basket price.'},
-  {id:'resp:7502cyber',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/products/personal-safety-3m-half-facepiece-reusable-respirator-assembly-7501-small-1205652322.jpg?v=1796105070&width=120',url:'https://store.cyberweld.com/products/3m-half-facepiece-reusable-respirator-assembly-7501-small',tier:'Pro',name:'3M 7502 medium, mask only — Cyberweld',price:37.40,unit:'/ mask',why:'Same mask, authorized channel with returns. Select medium; $99+ basket price.'}]},
+  {id:'resp:miller',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/294962LPR-100GenIIM-LRF_52d7ed92-cb8d-4a2c-8484-65da26ee61e8.jpg?v=1736360206&width=120',url:'https://www.weldingsuppliesfromioc.com/products/miller-gen-ii-lpr-100-half-mask-respirator-with-p100-filters-medium-large-294962',tier:'GRITGRADE Pick',name:'Miller LPR-100 Gen II M/L 294962 kit — IOC',price:33.99,unit:'/ kit',deal:'Free shipping on orders over $75',why:'The kit includes a mask and two filters. One kit falls short.'},
+  {id:'resp:7502cyber',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/products/personal-safety-3m-half-facepiece-reusable-respirator-assembly-7501-small-1205652322.jpg?v=1796105070&width=120',url:'https://store.cyberweld.com/products/3m-half-facepiece-reusable-respirator-assembly-7501-small',tier:'Pro',name:'3M 7502 medium, mask only — Cyberweld',price:37.40,unit:'/ mask',deal:'Free shipping on orders over $99',why:'Mask only. Select medium and price the filters separately.'}]},
  {cat:'P100 Filters',rows:[
   {id:'p100:2091',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/personal-safety-3m-particulate-p100-replacement-filter-2091-1205644866.jpg?v=1763463364&width=120',url:'https://www.walmart.com/ip/3M-P100-Air-Purifying-Respirator-70070614410-2-Piece/21779003',tier:'GRITGRADE Pick',name:'3M 2091 plain P100 pair — Walmart',price:8.09,unit:'/ pair',why:'Free shipping, no basket needed. Cheapest genuine plain pair landed; fits 3M bayonet masks.'},
   {id:'p100:2097',img:'https://i.ebayimg.com/images/g/yvQAAeSwzuNrBeSx/s-l120.webp',url:'https://www.ebay.com/itm/940120219575',tier:'Pro',name:'3M 2097 P100 + odor relief pair — eBay',price:9.95,unit:'/ pair',why:'Free shipping. Carbon nuisance-odor layer over plain P100 — check expiry on any bulk lot.'},
-  {id:'p100:miller',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/294963P100Filters.jpg?v=1735845899&width=120',url:'https://www.weldingsuppliesfromioc.com/products/miller-gen-ii-lpr-100-half-mask-respirator-filters-one-pair-294963',tier:'Miller Fit',name:'Miller 294963 plain P100 pair, Gen II only — IOC',price:12.99,unit:'/ pair',why:'Gen II LPR-100 only — Gen I SA00818 does not fit. $75+ basket price.'}]},
+  {id:'p100:miller',img:'https://cdn.shopify.com/s/files/1/0682/1865/0911/files/294963P100Filters.jpg?v=1735845899&width=120',url:'https://www.weldingsuppliesfromioc.com/products/miller-gen-ii-lpr-100-half-mask-respirator-filters-one-pair-294963',tier:'Miller Fit',name:'Miller 294963 plain P100 pair, Gen II only — IOC',price:12.99,unit:'/ pair',deal:'Free shipping on orders over $75',why:'Fits the Gen II LPR-100 only. Check shipping on one pair.'}]},
 ,{cat:'Angle Grinders',rows:[
   
 {id:'grinder:he61p',img:'https://www.harborfreight.com/media/catalog/product/cache/87bb6fe55719635edbf9f739e6fd104e/5/6/56459_W3.jpg?width=120&height=120',url:'https://www.harborfreight.com/Corded-4-12-in-11-Amp-Professional-Paddle-Switch-Angle-Grinder-56459.html',tier:'Budget',name:'Hercules HE61P corded 11A paddle, 4.5in — Harbor Freight',price:67.99,unit:'/ grinder',why:'Real 11A power, paddle switch, 3-yr warranty, walk-in replacement. In-store price; no brake.'},
@@ -300,47 +215,91 @@ var BOARD=[
 {id:'welder:ironman230nos',img:'https://assets.northerntool.com/cdn-cgi/image/fit=scale-down,width=120/products/164/images/164015.jpg',url:'https://www.northerntool.com/products/hobart-ironman-230-flux-cored-mig-welder-with-cart-transformer-230v-30-250-amp-output-model-500536-164015',tier:'Watch',name:'Hobart IronMan 230 new-old-stock?, 500536 — Northern Tool',price:1599.99,unit:'/ welder',why:'Discontinued model still listed in stock at Northern — stock unconfirmed until a cart check. If real, it beats every 240 price. Prior local find: Fraser MI $1,400 with cylinder+regulator+hose, not re-found Dec 18.'},
 {id:'welder:350p',img:'https://static.gasandsupply.com/images/product/400/MIL907300.jpg',url:'https://www.ebay.com/itm/176972709965',tier:'Pro',name:'Miller Millermatic 350P refurbished — eBay',price:6000.00,unit:'/ welder',why:'The pulsed-MIG benchmark. Cheapest definite landed Dec 18: $6,000 free shipping refurb. Sold reality Sep-Dec 2026: ~$3,650-6,400 landed single machines — auction hammers $1,900-3,250 + freight run cheaper if you accept unknown condition. New-money comparison is now the successor Millermatic 355 at $8,538 MSRP.'},
 {id:'welder:xmt350',img:'https://static.gasandsupply.com/images/product/400/MIL907730.jpg',url:'https://www.ebay.com/itm/307341103533',tier:'LN-25 Lane',name:'Miller XMT 350 Field Pro UNTESTED — eBay',price:1023.00,unit:'/ source',why:'$900 + $123 shipping, sold as-is untested, no returns, 1 active offer Dec 18 — under the $1,600 XMT line only because it is untested; a gamble, not a tested source. Tested units start $2,000. V350-PRO: nothing at/under $900 tested / $500 untested (cheapest working ask $1,228 landed; a tested one sold $650 at auction Sep 30 — the lines are right, the watch stays armed).'}]}
-, {cat:'MIG Nozzles — Bernard Centerfire',rows:[ {id:'nozzle:weldfore5818c',img:'https://i.ebayimg.com/images/g/OQIAAeSwDY9q4Wnv/s-l500.webp',url:'https://www.ebay.com/itm/407252035495',tier:'Budget',name:'NS-5818C style 5-pack, 5/8in copper 1/8 recess (DS-1/Small) — WeldFore, eBay',price:6.27,unit:'/ nozzle landed',why:'$31.34 free shipping to 48415 ($29.77 / $5.95 ea with on-page coupon). Aftermarket, China origin — cheapest live per-nozzle Dec 19. Sold reality for this class is $7.10-8.00, so this is under the market; thread fit is the gamble.'}, {id:'nozzle:usweld5818c',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-ns-5818c-1257004955.jpg?v=1788471070',url:'https://www.ebay.com/sch/i.html?_nkw=%22NS-5818C%22&LH_BIN=1&_sop=15',tier:'GRITGRADE Pick',name:'NS-5818C 5-pack, 5/8in copper 1/8 recess (DS-1/Small) — USWeld, eBay',price:7.20,unit:'/ nozzle landed',why:'$35.99 free shipping. Established US seller, exact price the sold listings clear at ($35.50-39.99). Provisional pick: proven seller at the sold-market price beats the cheapest unknown import until the shop rules on bore/material.'}, {id:'nozzle:usweld1218b',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/NS-1218B.jpg?v=1586355113',url:'https://www.ebay.com/sch/i.html?_nkw=%22NS-1218B%22&LH_BIN=1&_sop=15',tier:'1/2 in bore',name:'NS-1218B 5-pack, 1/2in brass 1/8 recess (DS-1/Small) — USWeld/WeldingCity, eBay',price:8.00,unit:'/ nozzle landed',why:'$39.99 free shipping for the 1/2in bore, labeled separate from 5/8 so nobody grabs the wrong bore. Genuine 10-pack runs $99.63 landed ($9.96 ea); genuine AMECO flush NS-1200B is $6.87 pre-shipping, quote-gated.'}, {id:'nozzle:cyberweld5818c',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-ns-5818c-1257004955.jpg?v=1788471070',url:'https://store.cyberweld.com/products/bernard-centerfire-mig-nozzle-ns-5818c-1',tier:'Pro — Genuine',name:'Bernard NS-5818C genuine, single, 5/8in copper 1/8 recess — Cyberweld',price:17.55,unit:'/ nozzle',why:'Genuine Bernard, in stock. Single price; stack in a $99+ Cyberweld basket. Baker’s genuine 10-pack is $159.99 ($16.00 ea) pre-shipping. You pay 2.5x the aftermarket pack for the Bernard bag — worth it only if imports mis-thread.'}]}, {cat:'MIG Diffusers — Bernard Centerfire',rows:[ {id:'diffuser:smartweld-ds1',img:'https://i.ebayimg.com/images/g/88YAAeSw2l9q4t26/s-l1600.webp',url:'https://www.ebay.com/itm/128162009398',tier:'GRITGRADE Pick',name:'DS-1 diffuser 10-pack, SMALL Centerfire — Smart Weld via National Parts Depot, eBay',price:4.00,unit:'/ diffuser landed',why:'$39.99 free shipping = $4.00 ea; bulk tier 4+ packs drops to $3.60 ea. Aftermarket (China origin stated) — earns the slot on landed math vs $15.01 genuine, provisional until the shop rules whether a diffuser is brand-blind like a tip or genuine-only. ONLY fits Small/DS-1 guns.'}, {id:'diffuser:aftermarket-d1',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-diffuser-d-1-1257004967.jpg?v=1788472810',url:'https://www.ebay.com/sch/i.html?_nkw=Bernard+D-1+diffuser&LH_BIN=1&_sop=15',tier:'Budget — Large',name:'D-1 diffuser 5-pack, LARGE Centerfire — aftermarket, eBay',price:4.36,unit:'/ diffuser landed',why:'$21.80 free shipping is the cheapest US 5-pack Dec 19 (USWeld 5-pack $24.99, 125 sold). ONLY fits Large/D-1 guns (400A+, 1.063in nozzles) — will not seat a Small nozzle. Genuine D-1 lot-of-5 sold $38.39 free.'}, {id:'diffuser:bakers-ds1',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/BRNDS-1.jpg?v=1694104477',url:'https://bakersgas.com/products/bernardcenterfiregasdiffuserforq-guns-10pack-ds-1',tier:'Pro — Genuine',name:'Bernard DS-1 genuine 10-pack — Baker’s Gas',price:15.01,unit:'/ diffuser pre-shipping',why:'$150.12 per 10-pack (list $222.40), in stock, ships from Lincoln Park, MI — shipping quoted at checkout, so landed is $15.01 + shipping. D-1 genuine 10-pack is the same $150.12. Cyberweld genuine singles $16.20. The genuine lane costs ~4x the aftermarket pack; eBay genuine 10-packs have sold at $63-87 landed — the watch price.'}]},
+, {cat:'MIG Nozzles — Bernard Centerfire',rows:[ {id:'nozzle:weldfore5818c',img:'https://i.ebayimg.com/images/g/OQIAAeSwDY9q4Wnv/s-l500.webp',url:'https://www.ebay.com/itm/407252035495',tier:'Budget',name:'NS-5818C style 5-pack, 5/8in copper 1/8 recess (DS-1/Small) — WeldFore, eBay',price:6.27,unit:'/ nozzle',why:'$31.34 free shipping to 48415 ($29.77 / $5.95 ea with on-page coupon). Aftermarket, China origin — cheapest live per-nozzle Dec 19. Sold reality for this class is $7.10-8.00, so this is under the market; thread fit is the gamble.'}, {id:'nozzle:usweld5818c',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-ns-5818c-1257004955.jpg?v=1788471070',url:'https://www.ebay.com/sch/i.html?_nkw=%22NS-5818C%22&LH_BIN=1&_sop=15',tier:'GRITGRADE Pick',name:'NS-5818C 5-pack, 5/8in copper 1/8 recess (DS-1/Small) — USWeld, eBay',price:7.20,unit:'/ nozzle',why:'$35.99 free shipping. Established US seller, exact price the sold listings clear at ($35.50-39.99). Provisional pick: proven seller at the sold-market price beats the cheapest unknown import until the shop rules on bore/material.'}, {id:'nozzle:usweld1218b',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/NS-1218B.jpg?v=1586355113',url:'https://www.ebay.com/sch/i.html?_nkw=%22NS-1218B%22&LH_BIN=1&_sop=15',tier:'1/2 in bore',name:'NS-1218B 5-pack, 1/2in brass 1/8 recess (DS-1/Small) — USWeld/WeldingCity, eBay',price:8.00,unit:'/ nozzle',why:'$39.99 free shipping for the 1/2in bore, labeled separate from 5/8 so nobody grabs the wrong bore. Genuine 10-pack runs $99.63 landed ($9.96 ea); genuine AMECO flush NS-1200B is $6.87 pre-shipping, quote-gated.'}, {id:'nozzle:cyberweld5818c',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-ns-5818c-1257004955.jpg?v=1788471070',url:'https://store.cyberweld.com/products/bernard-centerfire-mig-nozzle-ns-5818c-1',tier:'Pro — Genuine',name:'Bernard NS-5818C genuine, single, 5/8in copper 1/8 recess — Cyberweld',price:17.55,unit:'/ nozzle',deal:'Free shipping on orders over $99',why:'Genuine Bernard nozzle. Check shipping if you only need one.'}]}, {cat:'MIG Diffusers — Bernard Centerfire',rows:[ {id:'diffuser:smartweld-ds1',img:'https://i.ebayimg.com/images/g/88YAAeSw2l9q4t26/s-l1600.webp',url:'https://www.ebay.com/itm/128162009398',tier:'GRITGRADE Pick',name:'DS-1 diffuser 10-pack, SMALL Centerfire — Smart Weld via National Parts Depot, eBay',price:4.00,unit:'/ diffuser',deal:'$3.60 each takes 4 packs',why:'That’s 40 diffusers. One 10-pack costs $39.99 with free shipping before tax.'}, {id:'diffuser:aftermarket-d1',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-diffuser-d-1-1257004967.jpg?v=1788472810',url:'https://www.ebay.com/sch/i.html?_nkw=Bernard+D-1+diffuser&LH_BIN=1&_sop=15',tier:'Budget — Large',name:'D-1 diffuser 5-pack, LARGE Centerfire — aftermarket, eBay',price:4.36,unit:'/ diffuser',why:'$21.80 free shipping is the cheapest US 5-pack Dec 19 (USWeld 5-pack $24.99, 125 sold). ONLY fits Large/D-1 guns (400A+, 1.063in nozzles) — will not seat a Small nozzle. Genuine D-1 lot-of-5 sold $38.39 free.'}, {id:'diffuser:bakers-ds1',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/BRNDS-1.jpg?v=1694104477',url:'https://bakersgas.com/products/bernardcenterfiregasdiffuserforq-guns-10pack-ds-1',tier:'Pro — Genuine',name:'Bernard DS-1 genuine 10-pack — Baker’s Gas',price:15.01,unit:'/ diffuser pre-shipping',why:'$150.12 per 10-pack (list $222.40), in stock, ships from Lincoln Park, MI — shipping quoted at checkout, so landed is $15.01 + shipping. D-1 genuine 10-pack is the same $150.12. Cyberweld genuine singles $16.20. The genuine lane costs ~4x the aftermarket pack; eBay genuine 10-packs have sold at $63-87 landed — the watch price.'}]},
  {cat:'MIG Liners — Bernard .035-.045, 15 ft',rows:[
-  {id:'liner:weldingcity44115-5pk',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/l3a-15-front.jpg?v=1581705198',url:'https://www.weldingcity.com/mig-welding/mig-parts-en/mig-parts-for-bernard/wire-liner/weldingcity-wire-liner-43115-0.035-0.045-15-ft-for-bernard-tregaskiss-mig-welding-guns-150a-600a-clone-en.html',tier:'Budget',name:'44115-style liner 5-pack, .035-.045 x 15 ft, Bernard fit — WeldingCity (aftermarket)',price:13.20,unit:'/ liner landed',why:'$65.99 for 5, free US shipping = $13.20/ea landed (singles $17.99, 2-pack $16.50/ea). Aftermarket steel liner at half the genuine distributor price; the 43115 lot-of-5 eBay sale at $11.13/ea proves this per-unit band is real. Stock-up lane, not one-at-a-time.'},
-  {id:'liner:genuine44115-ebay',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/l3a-15-front.jpg?v=1581705198',url:'https://www.ebay.com/itm/227351853430',tier:'GRITGRADE Pick',name:'Bernard 44115 genuine liner, .035-.045 x 15 ft (= L3A-15) — eBay',price:23.66,unit:'/ liner landed',why:'$14.75 + $8.91 shipping = $23.66 landed, or best offer — genuine Bernard at aftermarket money, well under Baker\u2019s $37.33 + shipping and Zoro $38.25 + $5.99. Single-listing stock, so it can vanish; sold band for genuine L3A-15 is $18.00-44.24. Provisional until the shop confirms L3A vs L3B family.'},
-  {id:'liner:ld3a15-cyberweld',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-e-z-feed-035-045-mig-gun-liner-ld3a-1268383194.jpg?v=1795044070',url:'https://store.cyberweld.com/products/bernard-e-z-feed-035-045-mig-gun-liner-ld3a',tier:'Pro — Going Forward',name:'Bernard LD3A-15 E-Z Feed liner, .035-.045 x 15 ft, genuine — Cyberweld',price:36.85,unit:'/ liner in $99+ basket',why:'$36.85 (list $55.30), free shipping in a $99+ Cyberweld basket. This is the designated replacement for the discontinued L3A-15 (gone Mar 8, 2027) and the standard liner in current BTB guns — the buy-once lane once L3A stock dries up. Zoro lists it $42.45; zero eBay listings or sales yet.'}]},
+  {id:'liner:weldingcity44115-5pk',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/l3a-15-front.jpg?v=1581705198',url:'https://www.weldingcity.com/mig-welding/mig-parts-en/mig-parts-for-bernard/wire-liner/weldingcity-wire-liner-43115-0.035-0.045-15-ft-for-bernard-tregaskiss-mig-welding-guns-150a-600a-clone-en.html',tier:'Budget',name:'44115-style liner 5-pack, .035-.045 x 15 ft, Bernard fit — WeldingCity (aftermarket)',price:13.20,unit:'/ liner',why:'$65.99 for 5, free US shipping = $13.20/ea landed (singles $17.99, 2-pack $16.50/ea). Aftermarket steel liner at half the genuine distributor price; the 43115 lot-of-5 eBay sale at $11.13/ea proves this per-unit band is real. Stock-up lane, not one-at-a-time.'},
+  {id:'liner:genuine44115-ebay',img:'https://cdn.shopify.com/s/files/1/0252/1176/4789/products/l3a-15-front.jpg?v=1581705198',url:'https://www.ebay.com/itm/227351853430',tier:'GRITGRADE Pick',name:'Bernard 44115 genuine liner, .035-.045 x 15 ft (= L3A-15) — eBay',price:23.66,unit:'/ liner',why:'$14.75 + $8.91 shipping = $23.66 landed, or best offer — genuine Bernard at aftermarket money, well under Baker\u2019s $37.33 + shipping and Zoro $38.25 + $5.99. Single-listing stock, so it can vanish; sold band for genuine L3A-15 is $18.00-44.24. Provisional until the shop confirms L3A vs L3B family.'},
+  {id:'liner:ld3a15-cyberweld',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-e-z-feed-035-045-mig-gun-liner-ld3a-1268383194.jpg?v=1795044070',url:'https://store.cyberweld.com/products/bernard-e-z-feed-035-045-mig-gun-liner-ld3a',tier:'Pro — Going Forward',name:'Bernard LD3A-15 E-Z Feed liner, .035-.045 x 15 ft, genuine — Cyberweld',price:36.85,unit:'/ liner',deal:'Free shipping on orders over $99',why:'One liner falls short. Three cost $110.55 before tax.'}]},
  {cat:'MIG Insulators — Bernard Centerfire 4523R / 4423R',rows:[
-  {id:'insulator:wc4523r-5pk',img:'https://i.ebayimg.com/images/g/ePwAAOSwEKtmFYl2/s-l500.webp',url:'https://www.weldingcity.com/mig-welding/mig-parts-en/mig-parts-for-bernard/gas-nozzle/for-bernard-centerfire-consumables/weldingcity-nozzle-adapter-4523r-compatible-with-bernard-centerfire-mig-welding-gun-consumables.html',tier:'Budget — Small',name:'4523R insulator 5-pack, SMALL / DS-1 — WeldingCity (aftermarket)',price:4.00,unit:'/ insulator landed',why:'$19.99 for 5, free US shipping = $4.00/ea landed (2-pack $5.00/ea). US seller, exact part-number fit for the Small DS-1 diffuser. Aftermarket composite on a heat part is the gamble — if it softens or cracks, the genuine lane below is $10.25.'},
-  {id:'insulator:wc4423r-5pk',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4423r-1257004982.jpg?v=1796141968',url:'https://www.weldingcity.com/mig-welding/mig-parts-en/mig-parts-for-bernard/gas-nozzle/for-bernard-centerfire-consumables/weldingcity-nozzle-adapter-4423r-compatible-with-bernard-centerfire-mig-welding-gun-consumables.html',tier:'Budget — Large',name:'4423R insulator 5-pack, LARGE / D-1 — WeldingCity (aftermarket)',price:4.00,unit:'/ insulator landed',why:'$19.99 for 5, free US shipping = $4.00/ea landed (2-pack $5.00/ea; usweldwire eBay 5-pack $21.99, 55 sold). In stock on the WeldingCity site even where its eBay variant showed out of stock. LARGE only — will not fit a DS-1 gun.'},
-  {id:'insulator:cyberweld4523r',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4523r-1257004979.jpg?v=1788472330',url:'https://store.cyberweld.com/products/bernard-centerfire-mig-nozzle-insulator-cap-4523r',tier:'GRITGRADE Pick — Small',name:'Bernard 4523R genuine insulator, single, SMALL / DS-1 — Cyberweld',price:10.25,unit:'/ insulator in $99+ basket',why:'$10.25 (list $15.39), free shipping in a $99+ Cyberweld basket. Genuine Bernard composite, exact part — beats Airgas list ($15.39/ea in a 5-pack, pre-shipping) and the eBay genuine single at $14.95 free. Provisional pick for the Small gun.'},
-  {id:'insulator:cyberweld4423r',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4423r-1257004982.jpg?v=1796141968',url:'https://store.cyberweld.com/products/bernard-centerfire-mig-nozzle-insulator-cap-4423r',tier:'GRITGRADE Pick — Large',name:'Bernard 4423R genuine insulator, single, LARGE / D-1 — Cyberweld',price:10.25,unit:'/ insulator in $99+ basket',why:'$10.25 (list $15.39), free shipping in a $99+ Cyberweld basket. Genuine single beats every genuine multi-pack landed (weldfabulous 5-pack $58.00 = $11.60/ea; Bernard-Miller 5-pack $55.00 + $7.70 shipping). Provisional pick for the Large gun.'}]},
+  {id:'insulator:wc4523r-5pk',img:'https://i.ebayimg.com/images/g/ePwAAOSwEKtmFYl2/s-l500.webp',url:'https://www.weldingcity.com/mig-welding/mig-parts-en/mig-parts-for-bernard/gas-nozzle/for-bernard-centerfire-consumables/weldingcity-nozzle-adapter-4523r-compatible-with-bernard-centerfire-mig-welding-gun-consumables.html',tier:'Budget — Small',name:'4523R insulator 5-pack, SMALL / DS-1 — WeldingCity (aftermarket)',price:4.00,unit:'/ insulator',why:'$19.99 for 5, free US shipping = $4.00/ea landed (2-pack $5.00/ea). US seller, exact part-number fit for the Small DS-1 diffuser. Aftermarket composite on a heat part is the gamble — if it softens or cracks, the genuine lane below is $10.25.'},
+  {id:'insulator:wc4423r-5pk',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4423r-1257004982.jpg?v=1796141968',url:'https://www.weldingcity.com/mig-welding/mig-parts-en/mig-parts-for-bernard/gas-nozzle/for-bernard-centerfire-consumables/weldingcity-nozzle-adapter-4423r-compatible-with-bernard-centerfire-mig-welding-gun-consumables.html',tier:'Budget — Large',name:'4423R insulator 5-pack, LARGE / D-1 — WeldingCity (aftermarket)',price:4.00,unit:'/ insulator',why:'$19.99 for 5, free US shipping = $4.00/ea landed (2-pack $5.00/ea; usweldwire eBay 5-pack $21.99, 55 sold). In stock on the WeldingCity site even where its eBay variant showed out of stock. LARGE only — will not fit a DS-1 gun.'},
+  {id:'insulator:cyberweld4523r',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4523r-1257004979.jpg?v=1788472330',url:'https://store.cyberweld.com/products/bernard-centerfire-mig-nozzle-insulator-cap-4523r',tier:'GRITGRADE Pick — Small',name:'Bernard 4523R genuine insulator, single, SMALL / DS-1 — Cyberweld',price:10.25,unit:'/ insulator',deal:'Free shipping on orders over $99',why:'For one small insulator, compare the total against the $14.95 shipped eBay offer before tax.'},
+  {id:'insulator:cyberweld4423r',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4423r-1257004982.jpg?v=1796141968',url:'https://store.cyberweld.com/products/bernard-centerfire-mig-nozzle-insulator-cap-4423r',tier:'GRITGRADE Pick — Large',name:'Bernard 4423R genuine insulator, single, LARGE / D-1 — Cyberweld',price:10.25,unit:'/ insulator',deal:'Free shipping on orders over $99',why:'One large insulator falls short. It takes ten at $10.25 each to clear the minimum.'}]},
   {cat:'MIG Tip Cleaners / Files',rows:[   {id:'tipclean:moderntrail-2pk',img:'https://i.ebayimg.com/images/g/UrAAAeSwI25rBRJf/s-l500.jpg',url:'https://www.ebay.com/itm/128213490070',tier:'Budget',name:'12-wire torch tip cleaner 2-pack, folding aluminum case — ModernTrail Co (eBay)',price:3.75,unit:'/ set landed',why:'$7.49 for 2 sets, free shipping = $3.75/set landed, US seller. 12 wires per set (not 13); listing calls it a folding cleaner in a compact aluminum case. Cheapest verified per-set price on eBay Dec 21.'},   {id:'tipclean:mk-13in1',img:'https://i.ebayimg.com/images/g/CfMAAeSw7c5qM2uY/s-l500.jpg',url:'https://www.ebay.com/itm/227524208176',tier:'GRITGRADE Pick',name:'13-in-1 tip cleaner set, 13 wires + flat file — mk-tradings (eBay)',price:5.35,unit:'/ set landed',why:'$5.35 free shipping. Full 13-wire set (#6-26) with file in the blue flip-cover case shown in the seller photo; sold listings for this set class run $5.09-$8.99 landed, so this sits at the floor. Provisional: no listing anywhere states a case-retainer mechanism in words — retention is photo-only on every set checked Dec 21. Last one when checked; delivery Dec 31-Jan 7.'},   {id:'tipclean:forney-reg',img:'https://i.ebayimg.com/images/g/fVgAAOxyKsZRvMFl/s-l500.jpg',url:'https://www.ebay.com/itm/331878535515',tier:'Pro',name:'Forney Regular tip cleaner kit — eBay',price:9.99,unit:'/ set landed',why:'$8.99 + $1.00 shipping = $9.99 landed. The name-brand staple (sold singles run $12.98 landed); flip-cover case in the seller photo. Paying for the brand and the known file quality.'}]},  {cat:'Contact Tips .030',rows:[   {id:'tips030:usweld10',img:'https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG',url:'https://www.ebay.com/itm/185292649023',tier:'Budget',name:'USWELD T-030 10-pack, Bernard Centerfire slip-in',price:1.60,unit:'/ tip',why:'$15.99 free USPS Priority shipping. Lowest outlay for a verified true .030 slip-in from the same seller as the .035/.045 picks; 16 sold.'},   {id:'tips030:usweld20',img:'https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG',url:'https://www.ebay.com/itm/185292648087',tier:'GRITGRADE Pick',name:'USWELD T-030 20-pack, Bernard Centerfire slip-in',price:1.20,unit:'/ tip',why:'$23.99 free USPS Priority shipping = $1.20/tip — the cheapest verified per-tip price Dec 21, and cheaper per tip than the same seller’s 30-pack ($37.99 = $1.27/tip). Brand-blind rule: all tips wear the same, per-tip landed decides.'},   {id:'tips030:ioc-genuine10',img:'https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG',url:'https://www.ebay.com/itm/360898346454',tier:'Pro',name:'Bernard T-030 genuine 10-pack — IOC (eBay)',price:2.80,unit:'/ tip',why:'$27.99 free shipping, free returns = $2.80/tip. Genuine Bernard, 84 sold. A genuine 20-pack at $1.39/tip exists on eBay but the listing is 972 days old with no returns — not boarded.'}]}];(function(){
-var KEY='wtBuys',mine='wtMyBuys';
-var buys=JSON.parse(localStorage.getItem(KEY)||'{}');
-var my=JSON.parse(localStorage.getItem(mine)||'{}');
-var host=document.getElementById('buckets');
+const byId=id=>document.getElementById(id),host=byId('buckets'),input=byId('catalogSearch');
+let buys={};try{buys=JSON.parse(localStorage.getItem('wtBuys'))||{}}catch{}
+const groups={Gloves:/gloves/i,Welders:/^welders/i,Grinding:/discs|grinders|wire wheels/i,Safety:/boots|glasses|respirators|filters/i,MIG:/mig|contact tips|flux-core|spatter/i,TIG:/^tig/i,Plasma:/plasma/i,'Shop tools':/chalk|markers|magnets/i};
+let group='All';
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e}
+const catalog=BOARD.flatMap(({cat,rows})=>rows.slice().sort((a,b)=>(buys[b.id]?.n||0)-(buys[a.id]?.n||0)).map((r,i)=>({cat,r,i})));
 function render(){
- host.innerHTML='';
- BOARD.forEach(function(bucket){
-  var rows=bucket.rows.slice().sort(function(a,b){
-   return ((buys[b.id]||{}).n||0)-((buys[a.id]||{}).n||0);});
-  var div=document.createElement('div');div.className='bucket';
-  div.innerHTML='<h3>'+bucket.cat+'</h3>';
-  rows.forEach(function(r,i){
-   var b=buys[r.id]||{n:0,sum:0};
-   var row=document.createElement('div');row.className='row'+(i===0&&b.n>0?' leader':'');
-   row.innerHTML='<div class="rank">'+(i+1)+'</div>'+(r.img?'<img class="thumb" src="'+r.img+'" alt="'+r.name+'" loading="lazy" decoding="async" width="48" height="48">':'')
-    +'<div class="main">'+(r.tier==='GRITGRADE Pick'?'<span class="pickbadge">GRITGRADE PICK</span>':'<span class="lvl2">'+r.tier+'</span>')
-    +'<div class="name">'+r.name+'</div></div>'
-    +'<div class="price2">$'+r.price.toFixed(2)+'<small>'+r.unit+' landed</small></div>'
-    +'<div class="buybox">'+(r.url?'<a class="buy" href="'+r.url+'" target="_blank" rel="noopener">Buy →</a>':'')
-    +'<span class="count">'+(b.n?b.n+' purchases · avg $'+(b.sum/b.n).toFixed(2)+' paid':'No purchases yet')+'</span></div>'
-    +'<div class="why">'+r.why+'</div>';
-   div.appendChild(row);
-  });
-  host.appendChild(div);
+ const words=input.value.trim().toLowerCase().replace(/\bgl(?:u|o)v(?:e)?s?\b/g,'glove').split(/\s+/);
+ const visible=catalog.filter(({cat,r})=>{
+  if(group==='Coupons'){
+   if(!currentOffer(r.quote?.coupon||r.offer)||(r.quote?.coupon&&!orderCost(r.quote)))return false;
+  }else if(groups[group]&&!groups[group].test(cat))return false;
+  const hay=[cat,r.name,r.tier,r.why,r.deal,r.offer?.code,r.quote?.coupon?.code].join(' ').toLowerCase();
+  return words.every(w=>hay.includes(w));
+ });
+ host.replaceChildren();
+ byId('title').textContent=group==='All'?(words[0]?'Search results':'All products'):group;
+ byId('matches').textContent=visible.length+(visible.length===1?' item':' items');
+ byId('empty').hidden=visible.length>0;
+ document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
+ visible.forEach(({cat,r,i})=>{
+   const q=r.quote,cost=orderCost(q),amount=cost?Math.round(cost.perUnit)/100:r.price;
+   const label=cost?(cost.estimated?'Estimated':'Checked'):'Unverified';
+   const tile=el('article','row'),photo=el('a','photo'),row=el('div','body'),buy=el('a','buy','Buy →');
+   for(const link of [photo,buy]){link.href=r.url;link.target='_blank';link.rel='noopener sponsored';link.setAttribute('aria-label','View '+r.name+' at seller')}
+   const img=new Image(48,48);img.loading='lazy';img.decoding='async';img.alt=r.name;
+   img.onerror=()=>photo.replaceChildren(el('span','',cat));photo.append(img);img.src=r.img;
+   const price=el('div','price2','$'+amount.toFixed(2));price.append(el('small','',' '+r.unit),el('br',''),el('small','',label));
+   const why=el('details','why');why.append(el('summary','','Shop notes'),el('strong','',cat),el('p','',r.why));
+   row.append(el('div','tier',r.tier),el('h3','name',r.name),price);
+   const condition=q?q.condition:r.deal;
+   if(condition)row.append(el('div','condition',condition));
+   const offer=q?.coupon||r.offer;
+   if(currentOffer(offer)&&(!q?.coupon||cost)){
+    const box=document.createElement('div'),copy=document.createElement('button'),link=document.createElement('a');
+    box.className='offer';
+    const tested=!!(cost&&q.coupon);
+    link.href=offer.source;link.target='_blank';link.rel='noopener';
+    link.textContent=(tested?'Cart tested · saved $'+((offer.before-cost.total)/100).toFixed(2):'Seller listed · untested')+' · '+offer.checked.slice(0,10);
+    copy.type='button';
+    copy.textContent='Copy '+offer.code;
+    copy.onclick=async()=>{
+     if(!currentOffer(offer)||(q?.coupon&&!orderCost(q))){box.remove();return}
+     try{await navigator.clipboard.writeText(offer.code);copy.textContent='Copied '+offer.code}
+     catch{copy.replaceWith(document.createTextNode('Hold to copy: '+offer.code))}
+    };
+    box.append(offer.terms,copy,link);
+    row.append(box);
+   }
+   if(cost){
+    var info=document.createElement('details');
+    info.className='why';
+    var title=document.createElement('summary');
+    function usd(c){return '$'+(c/100).toFixed(2)}
+    title.textContent=usd(cost.total)+' for '+q.units+' · '+q.mode+' · '+q.zip;
+    info.append(title,document.createTextNode('Items '+usd(q.item)+' − discounts '+usd(q.discount)+' + shipping '+usd(q.shipping)+' + fees '+usd(q.fees)+' + '+(cost.estimated?'estimated ':'')+'tax '+usd(cost.tax)+' · '+q.date));
+    row.appendChild(info);
+   }
+   if(buys[r.id]?.n)row.append(el('small','',buys[r.id].n+' purchases'));
+   row.append(why,buy);tile.append(photo,row);host.append(tile);
  });
 }
+byId('menu').onclick=()=>{const m=byId('more');m.hidden=!m.hidden;byId('menu').setAttribute('aria-expanded',String(!m.hidden))};
+document.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{
+ group=btn.dataset.group;input.value='';byId('more').hidden=true;byId('menu').setAttribute('aria-expanded','false');render();
+});
+input.oninput=()=>{group='All';render()};
+document.querySelector('form').onsubmit=e=>{e.preventDefault();input.blur();render();byId('catalog').scrollIntoView()};
+const query=new URLSearchParams(location.search);
+input.value=query.get('q')||'';
+if(query.get('view')==='coupons')group='Coupons';
 render();
 })();
 </script>
-
 <script>
 (function(){
 var KEY='wtRequests';
@@ -363,20 +322,11 @@ document.getElementById('reqBtn').addEventListener('click',function(){
  localStorage.setItem(KEY,JSON.stringify(reqs));
  document.getElementById('reqProduct').value='';
  document.getElementById('reqUse').value='';
- msg.textContent='Received — sent privately for review. If it passes the gate, the research lands on this board.';
+ msg.textContent='Saved on this device.';
  render();
 });
 render();
 })();
 </script>
 
-<script>
-document.getElementById('catalogSearch').addEventListener('input',function(){
- var q=this.value.toLowerCase();
- document.querySelectorAll('.bucket').forEach(function(b){
-  b.style.display=b.textContent.toLowerCase().includes(q)?'':'none';
- });
-});
-</script>
-</body>
-</html>
+</body></html>
