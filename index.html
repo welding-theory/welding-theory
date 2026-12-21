@@ -68,13 +68,21 @@
   .cta{display:block;background:var(--orange);color:#14161a;text-decoration:none;font-weight:800;text-align:center;padding:16px;border-radius:12px;font-size:17px;margin-top:14px}
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 
-  .logo-wrap{position:relative;width:min(340px,80vw);aspect-ratio:1/1;margin:0 auto 10px;animation:rise 1s ease both}
+  .logo-wrap{position:relative;width:min(340px,80vw);aspect-ratio:1/1;margin:0 auto 10px}
   .logo-wrap img{position:absolute;inset:4%;width:92%;height:92%;display:block;border-radius:50%}
-  .logo-wrap .gold-circle{inset:0;width:100%;height:100%;z-index:1}
-  .wand-spark,.trail-dot{z-index:2}
-  #goldArc,.wand-spark{opacity:0}
-  @media(prefers-reduced-motion:reduce){header .logo-wrap{animation:none}}
-  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:no-preference){
+    .logo-wrap::after{
+      content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+      background:conic-gradient(transparent 0deg,#f0cc88 3deg,transparent 6deg);
+      mask:radial-gradient(closest-side,transparent calc(100% - 1px),black 100%);
+      opacity:0;animation:rim-light 2.8s ease-in-out .25s both;
+    }
+  }
+  @keyframes rim-light{
+    0%{opacity:0;transform:rotate(-54deg)}
+    35%,65%{opacity:.48}
+    100%{opacity:0;transform:rotate(48deg)}
+  }
   header{text-align:center}
   .tag,.byline{margin-left:auto;margin-right:auto}
   .cats{justify-content:center}
@@ -87,13 +95,6 @@
   .reveal.in{opacity:1;transform:none}
 }50%{opacity:1;transform:scale(1.5)}}
 
-  .gold-circle{position:absolute;inset:10.5%;pointer-events:none;overflow:visible;transform:rotate(-90deg)}
-  .gold-circle circle{fill:none;stroke:url(#goldGrad);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(232,200,119,.8))}
-  .wand-spark{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;background:radial-gradient(circle,#fffbe9 0%,#ffe9a8 28%,rgba(232,200,119,.55) 52%,transparent 72%);border-radius:50%;filter:drop-shadow(0 0 10px rgba(255,233,168,.95))}
-  .wand-spark::before,.wand-spark::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(#fffbe9,#e8c877);border-radius:2px}
-  .wand-spark::before{width:2px;height:26px;transform:translate(-50%,-50%)}
-  .wand-spark::after{width:26px;height:2px;transform:translate(-50%,-50%)}
-  .trail-dot{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6dd 0%,#e8c877 50%,transparent 75%);pointer-events:none}
 
   .tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
   .tier{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative}
@@ -177,7 +178,7 @@
 <body>
 <div class="wrap">
 <header>
-  <h1 class="logo-wrap" id="logoWrap"><svg class="gold-circle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#fff0c2"/></linearGradient></defs><circle id="goldArc" cx="50" cy="50" r="48.5"/></svg><span class="wand-spark" id="wandSpark"></span><img src="gritgrade.svg" alt="GRITGRADE" width="192" height="192" decoding="async"></h1>
+  <h1 class="logo-wrap" id="logoWrap"><img src="gritgrade.svg" alt="GRITGRADE" width="192" height="192" decoding="async"></h1>
   <div class="kicker">Shop Research · Criteria First</div>
   
   <p class="tag"><b>Big shops have a purchasing department. Lean shops have GRITGRADE.</b></p>
@@ -218,40 +219,7 @@ document.querySelectorAll('[data-count]').forEach(el=>{
 </script>
 
 
-<script>
-(function(){
-var wrap=document.getElementById('logoWrap'),arc=document.getElementById('goldArc'),spark=document.getElementById('wandSpark');
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!wrap||!arc||!spark)return;
-var C=2*Math.PI*48.5;arc.style.strokeDasharray=C;
-var DRAW=2600,HOLD=2200,FADE=900,TOTAL=DRAW+HOLD+FADE+700,start=performance.now();
-function frame(now){
- var t=now-start,p;
- if(t<DRAW){p=t/DRAW;p=1-Math.pow(1-p,2);arc.style.opacity=1;spark.style.opacity=1;}
- else if(t<DRAW+HOLD){p=1;arc.style.opacity=1;var bt=(t-DRAW)/650;spark.style.opacity=bt<1?1:Math.max(0,1-(bt-1)*2);spark.dataset.burst=bt<1?(1+2.6*Math.sin(Math.min(1,bt)*Math.PI)):1;}
- else if(t<DRAW+HOLD+FADE){p=1;arc.style.opacity=1-(t-DRAW-HOLD)/FADE;spark.style.opacity=0;}
- else{p=0;arc.style.opacity=0;spark.style.opacity=0;}
- arc.style.strokeDashoffset=C*(1-p);
- var a=-Math.PI/2+p*Math.PI*2,w=wrap.clientWidth,h=wrap.clientHeight;
- var rx=w*0.485,ry=h*0.485;
- spark.style.left=(w/2+rx*Math.cos(a))+'px';
- spark.style.top=(h/2+ry*Math.sin(a))+'px';
- var tw=(0.75+0.45*Math.sin(now/90))*(parseFloat(spark.dataset.burst||1));if(t<DRAW)spark.dataset.burst=1;
- spark.style.transform='scale('+tw+') rotate('+(now/6%360)+'deg)';
- if(t<DRAW&&Math.random()<0.55){
-   var d=document.createElement('span');d.className='trail-dot';
-   var sz=2+Math.random()*4;d.style.width=sz+'px';d.style.height=sz+'px';
-   d.style.left=(w/2+rx*Math.cos(a)+(Math.random()*10-5))+'px';
-   d.style.top=(h/2+ry*Math.sin(a)+(Math.random()*10-5))+'px';
-   wrap.appendChild(d);
-   var born=now;(function fade(){var age=performance.now()-born;
-     d.style.opacity=Math.max(0,1-age/900);
-     if(age<900)requestAnimationFrame(fade);else d.remove();})();
- }
- if(t<TOTAL)requestAnimationFrame(frame);else{arc.style.opacity=0;spark.style.opacity=0;}
-}
-requestAnimationFrame(frame);
-})();
-</script>
+
 
 
 
