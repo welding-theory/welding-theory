@@ -14,69 +14,31 @@
 <meta name="theme-color" content="#14161a">
 <title>GRITGRADE — Shop Research</title>
 <style>
-  :root{--bg:#14161a;--panel:#1d2026;--panel2:#23272f;--line:#333842;--text:#e8e6e1;--muted:#9aa0ab;--orange:#d9a441;--orange2:#e8c877;--green:#3ecf6e;--yellow:#f5c542;--red:#ff5a5a;--gray:#8a8f98}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-  .wrap{max-width:980px;margin:0 auto;padding:0 18px 60px}
-  header{padding:44px 0 26px;border-bottom:3px solid var(--orange)}
-  .kicker{letter-spacing:.28em;font-size:12px;color:var(--orange);font-weight:700;text-transform:uppercase}
-  h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:8px 0 6px;font-weight:900;text-transform:uppercase}
-  h1 span{color:var(--orange)}
-  .tag{color:var(--muted);font-size:17px;max-width:660px}
-  .tag b{color:var(--text)}
-  .byline{margin-top:14px;font-size:13px;color:var(--muted)}
-  .byline b{color:var(--text)}
-  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-  .cats a{border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--text);text-decoration:none;font-size:13.5px;font-weight:600}
-  .cats a:hover{border-color:var(--orange);color:var(--orange2)}
-  h2{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange2);margin:42px 0 6px}
-  .sub{color:var(--muted);font-size:15px;margin-bottom:16px;max-width:680px}
-  .savings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
-  .save{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px}
-  .save .big{font-size:32px;font-weight:900;color:var(--green);line-height:1.1}
-  .save .what{font-size:14px;color:var(--muted);margin-top:4px}
-  .board{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th{text-align:left;padding:11px 14px;background:var(--panel2);color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-  td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
-  .verdict{font-weight:800;letter-spacing:.06em;white-space:nowrap}
-  .buy{color:var(--green)} .ok{color:var(--yellow)} .pass{color:var(--red)} .priceit{color:var(--gray)}
-  .per{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-  .vcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:12px;padding:20px}
-  .vcard.pass-card{border-top-color:var(--red)}
-  .vcard .cat{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .vcard .price{font-size:38px;font-weight:900;line-height:1.15;margin:4px 0}
-  .vcard .price small{font-size:16px;color:var(--muted);font-weight:600}
-  .vcard p{color:var(--muted);font-size:14.5px}
-  .vcard .stamp{display:inline-block;margin-top:12px;font-weight:900;letter-spacing:.1em;border:2px solid currentColor;border-radius:6px;padding:3px 10px;transform:rotate(-2deg)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .card h3{font-size:18px;margin-bottom:6px}
-  .target{color:var(--orange2);font-weight:700;font-size:14px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:14.5px}
-  .card .must{color:var(--text);font-size:14.5px;margin-bottom:8px}
-  .note{background:var(--panel);border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:18px 20px;margin-bottom:14px}
-  .note h3{font-size:18px;margin-bottom:4px}
-  .note .date{color:var(--muted);font-size:13px;margin-bottom:8px}
-  .note p{color:#cfd3da;font-size:15px}
-  .method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .step .n{font-size:28px;font-weight:900;color:var(--orange)}
-  .step h3{font-size:16px;margin:4px 0 6px}
-  .step p{color:var(--muted);font-size:14.5px}
-  .pride{background:var(--panel);border:1px solid var(--orange);border-radius:12px;padding:22px}
-  .pride h3{font-size:20px;margin-bottom:8px}
-  .pride p{color:#cfd3da;font-size:15.5px}
-  a{color:var(--orange2)}
-  .cta{display:block;background:var(--orange);color:#14161a;text-decoration:none;font-weight:800;text-align:center;padding:16px;border-radius:12px;font-size:17px;margin-top:14px}
-  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-
-  .logo-wrap{position:relative;width:min(340px,80vw);aspect-ratio:1/1;margin:0 auto 10px}
-  .logo-wrap img{position:absolute;inset:4%;width:92%;height:92%;display:block;border-radius:50%}
-  @media (prefers-reduced-motion:no-preference){
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#efc674;--muted:#bcc0c4;--line:#37393c}
+body{margin:0;background:#111315;color:#faf5e9;font:14px/1.45 system-ui,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 clamp(10px,3vw,28px) 34px}
+button,input,a,summary{font:inherit;cursor:pointer;color:inherit}
+button,input{border:0;background:none}
+button{padding:0;font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:2px}
+nav{display:flex;align-items:center;gap:2px 15px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
+nav button{min-height:39px;font-size:13px}
+nav [aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+#menu{display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.06em;margin-right:auto}
+#menu i{width:17px;height:2px;background:currentColor;box-shadow:0 5px,0 -5px}
+#coupons{border:1px dashed var(--gold);border-radius:7px;padding:0 13px;color:var(--gold)}
+#coupons[aria-pressed=true]{background:var(--gold);color:#181818}
+.links{width:100%;display:flex;gap:0 12px;justify-content:space-between;flex-wrap:wrap}
+#more{padding:9px 0 14px;border-bottom:1px solid var(--line)}
+#more button{padding:10px 13px 10px 0;color:var(--gold)}
+summary{color:var(--gold);padding:8px 0;font-weight:600}
+header{display:flex;align-items:center;gap:13px;margin:17px 0}
+.logo-wrap{position:relative;width:59px;flex:none}
+.logo-wrap img{width:100%;height:auto;display:block;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){
     .logo-wrap::after{
-      content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+      content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
       background:conic-gradient(transparent 0deg,#f0cc88 3deg,transparent 6deg);
       mask:radial-gradient(closest-side,transparent calc(100% - 1px),black 100%);
       opacity:0;animation:rim-light 2.8s ease-in-out .25s both;
@@ -87,125 +49,48 @@
     35%,65%{opacity:.48}
     100%{opacity:0;transform:rotate(48deg)}
   }
-  header{text-align:center}
-  .tag,.byline{margin-left:auto;margin-right:auto}
-  .cats{justify-content:center}
-  .vcard{position:relative;transition:transform .25s ease,border-color .25s ease}
-  .vcard:hover{transform:translateY(-4px);border-color:var(--orange)}
-  .vcard .mark{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:8px;opacity:.92}
-  .stamp{animation:slam .5s cubic-bezier(.2,2.2,.4,1) both}
-  @keyframes slam{from{opacity:0;transform:rotate(-14deg) scale(2.2)}to{opacity:1;transform:rotate(-2deg) scale(1)}}
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-}50%{opacity:1;transform:scale(1.5)}}
-
-
-  .tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-  .tier{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative}
-  .tier.top{border-color:var(--orange);box-shadow:0 0 18px rgba(217,164,65,.18)}
-  .tier .lvl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange2);font-weight:800}
-  .tier h3{font-size:17px;margin:4px 0 2px}
-  .tier .tp{font-size:26px;font-weight:900}
-  .tier .tp small{font-size:13px;color:var(--muted);font-weight:600}
-  .tier p{color:var(--muted);font-size:14px;margin:6px 0 12px}
-  .vote{display:flex;align-items:center;gap:10px}
-  .vote button{background:transparent;border:1.5px solid var(--orange);color:var(--orange2);font-weight:800;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px}
-  .vote button.voted{background:var(--orange);color:#14161a}
-  .vote .count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-  .topbadge{position:absolute;top:-10px;right:14px;background:var(--orange);color:#14161a;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:3px 10px}
-
-  .bucket{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 0;margin-bottom:16px;overflow:hidden}
-  .bucket h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange2);padding:14px 18px 4px}
-  .row{display:flex;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--line)}
-  .row:first-of-type{border-top:none}
-  .rank{font-size:22px;font-weight:900;color:var(--muted);width:30px;text-align:center;flex:none}
-  .row.leader .rank{color:var(--orange)}
-  .row .main{flex:1;min-width:0}
-  .row .name{font-weight:800;font-size:16px}
-  .row .lvl2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange2);font-weight:800}
-  .row .why{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px}
-  .row .price2{font-weight:900;font-size:18px;white-space:nowrap;text-align:right}
-  .row .price2 small{display:block;font-size:11px;color:var(--muted);font-weight:600}
-  .row .buybox{text-align:right;flex:none}
-  .row .buybox button{background:transparent;border:1.5px solid var(--orange);color:var(--orange2);font-weight:800;border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13px;white-space:nowrap}
-  .row .buybox button.voted{background:var(--orange);color:#14161a}
-  .row .count{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
-  .pickbadge{display:inline-block;background:var(--orange);color:#14161a;font-size:10.5px;font-weight:900;letter-spacing:.07em;border-radius:999px;padding:2px 8px;margin-left:0;vertical-align:2px}
-  @media(max-width:560px){.row{flex-wrap:wrap}.row .buybox{margin-left:44px;text-align:left}}
-
-  .request{background:var(--panel);border:1px solid var(--orange);border-radius:14px;padding:20px;margin-bottom:18px}
-  .request h3{font-size:18px;margin-bottom:4px}
-  .request p{color:var(--muted);font-size:14px;margin-bottom:12px}
-  .request .fields{display:flex;flex-wrap:wrap;gap:10px}
-  .request input{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 14px;font-size:15px}
-  .request button{background:var(--orange);border:none;color:#14161a;font-weight:900;border-radius:10px;padding:12px 20px;cursor:pointer;font-size:15px}
-  .request .queued{margin-top:12px;color:var(--green);font-size:14px;font-weight:700}
-  .request ul{margin:10px 0 0 18px;color:var(--muted);font-size:14px}
-
-  .row .buybox a.buy{display:inline-block;background:var(--orange);color:#14161a;font-weight:900;border-radius:999px;padding:7px 16px;text-decoration:none;font-size:13.5px;margin-bottom:6px}
-
-  .search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 16px;font-size:15px;margin-bottom:16px}
-
-  .row img.thumb{width:76px;height:76px;object-fit:cover;border-radius:10px;background:#fff;flex:none;border:1px solid var(--line)}
-  @media(max-width:560px){.row img.thumb{width:60px;height:60px}}
-
-  /* compact buckets */
-  #buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;align-items:start}
-  .bucket{margin-bottom:0}
-  .bucket h3{padding:10px 14px 2px;font-size:13px}
-  .row{gap:10px;padding:8px 14px}
-  .rank{font-size:16px;width:20px}
-  .row img.thumb{width:48px;height:48px;border-radius:8px}
-  .row .name{font-size:14px}
-  .row .why{font-size:11.5px;line-height:1.35}
-  .row .price2{font-size:15px}
-  .row .buybox button{padding:4px 10px;font-size:12px}
-  .row .buybox a.buy{padding:5px 12px;font-size:12.5px;margin-bottom:4px}
-  .row .count{font-size:11px}
-
-  .logo-wrap{max-width:clamp(184px,28vw,232px);margin:0 auto 14px}
-  header{padding:18px 0 6px}
-  h1{font-size:30px}
-
-
-  /* row restructure: why as bottom fine print */
-  .row{flex-wrap:wrap}
-  .row .main{min-width:150px}
-  .row .why{flex-basis:100%;order:5;font-size:11.5px;line-height:1.45;color:var(--muted);margin-top:2px}
-  .row .price2{margin-left:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-  .why strong{display:block;color:var(--orange2);font-size:12px;line-height:1.5}
-  .row summary{cursor:pointer;color:var(--orange2)}
-  .row .name,.row .why{overflow-wrap:anywhere}
-  .row .main{min-width:min(150px,100%)}
-.filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-5px 0 14px}
-.filters button{font:600 14px system-ui;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:10px 14px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--orange2);color:#14161a}
-#matches,.suggest{font-size:13px;color:var(--muted)}
-.suggest summary{cursor:pointer;margin-bottom:12px}
-#catalog{scroll-margin-top:12px}
-.offer{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:8px;color:var(--text);font-size:13px}
-.offer button{background:transparent;border:1px dashed var(--orange2);border-radius:8px;color:var(--orange2);font:bold 13px system-ui;min-height:44px;max-width:100%;overflow-wrap:anywhere;padding:6px 10px;cursor:pointer}
-.offer a{color:var(--muted);font-size:12px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <h1 class="logo-wrap" id="logoWrap"><img src="gritgrade.svg" alt="GRITGRADE" width="192" height="192" decoding="async"></h1>
-  <div class="kicker">Shop Research · Criteria First</div>
-  
-  <p class="tag"><b>Big shops have a purchasing department. Lean shops have GRITGRADE.</b></p>
-  <p class="byline">Michigan · Shop supplies and equipment</p>
-  
-  </header>
-
-<h2 id="board">The Board — ranked by purchases</h2>
-<p class="sub">Purchases set the ranking. Checked totals include shipping, fees and tax. Unverified prices may exclude shipping or tax. Order minimums appear below the item.</p>
-
-<div id="catalog">
-<input class="search" id="catalogSearch" type="search" aria-label="Search the catalog" placeholder="Search the catalog — gloves, discs, tips…">
-<div class="filters"><button type="button" id="allItems">All products</button><button type="button" id="gloveFilter">Gloves</button><span id="matches" role="status"></span></div>
-</div>
+h1{margin:0;font:1000 clamp(26px,7.9vw,38px)/1 system-ui;letter-spacing:-.045em}
+h1 span{color:var(--gold)}
+header p{font-size:12px;color:var(--muted);margin:4px 0 0}
+form,.fields{display:flex;gap:6px}
+.fields{flex-wrap:wrap}
+input{border-radius:8px;min-width:0;flex:1;background:#faf7f0;color:#222;padding:12px;font-size:16px;cursor:text}
+.fields input{flex-basis:200px}
+form button,.fields button,.buy{background:var(--gold);border-radius:8px;color:#1c1913;font-weight:800;padding:12px 16px}
+.bar{display:flex;align-items:center;margin:18px 0 4px;gap:10px}
+h2{font-size:18px;margin:0 auto 0 0}
+#matches,.fine,footer,.why,.price2 small,.offer a{color:var(--muted);font-size:12px}
+.fine{margin:0 0 14px}
+#buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:650px){#buckets{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:920px){#buckets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){.links{gap:0 6px}.links button{font-size:12px}#buckets{gap:8px}}
+.row{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1d2023;display:flex;flex-direction:column;overflow-wrap:anywhere;min-width:0}
+.photo{display:grid;place-items:center;background:white;position:relative;aspect-ratio:1.22;width:100%;flex:none;overflow:hidden}
+.photo img{position:absolute;width:88%;height:86%;object-fit:contain}
+.photo span{color:#565656;padding:12px;text-align:center}
+.body{display:flex;flex-direction:column;flex:1;padding:clamp(10px,2vw,15px)}
+.tier{color:var(--gold);font-size:10px;letter-spacing:.065em;text-transform:uppercase;font-weight:800}
+.name{font-weight:700;font-size:clamp(14px,2vw,16px);line-height:1.28;margin:5px 0 8px}
+.price2{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.price2 small{font-weight:500}
+.condition{font-size:12px;color:#f3d8a7;margin:6px 0}
+.why summary{font-size:13px;color:#efeee8}
+.why p{margin:0 0 10px}
+.offer{border:1px dashed #9c8150;border-radius:7px;margin:6px 0;padding:8px;color:var(--gold);font-size:12px}
+.offer button{min-height:42px;display:block;max-width:100%;font-size:13px;text-decoration:underline}
+.offer a{display:block}
+.buy{display:block;text-align:center;text-decoration:none;margin-top:auto;padding:11px 5px}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0}
+[hidden]{display:none!important}
+</style></head>
+<body><div class="wrap">
+<nav aria-label="Shop categories">
+<button id="menu" aria-expanded="false" aria-controls="more"><i></i>Menu</button>
+<button id="coupons" data-group="Coupons">Coupons</button>
+<div class="links"><button data-group="All">All</button><button data-group="Gloves">Gloves</button><button data-group="Welders">Welders</button><button data-group="Grinding">Grinding</button><button data-group="Safety">Safety</button></div>
+</nav>
+<div id="more" hidden><button data-group="MIG">MIG supplies</button><button data-group="TIG">TIG supplies</button><button data-group="Plasma">Plasma</button><button data-group="Shop tools">Shop tools</button>
 <details class="suggest"><summary>Request research</summary><div class="request">
 
   <p>Save an item to research on this device.</p>
@@ -216,29 +101,15 @@
   </div>
   <div class="queued" id="reqMsg"></div>
   
-</div></details>
-<p style="color:var(--muted);font-size:12.5px;margin-bottom:14px">Buy links may earn GRITGRADE a commission through affiliate programs — that is how the research stays free. Verdicts are written before links exist and never change for a commission. Purchases through tracked links count as votes automatically.</p>
+</div></details></div>
+<header><div class="logo-wrap"><img src="gritgrade-icon.svg" alt="" width="59" height="59"></div><div><h1>GRIT<span>GRADE</span></h1><p>Welding gear &amp; shop supplies</p></div></header>
+<main id="catalog">
+<form role="search"><input id="catalogSearch" type="search" aria-label="Search catalog" placeholder="Search tools and supplies"><button>Search</button></form>
+<div class="bar"><h2 id="title">All products</h2><span id="matches" role="status"></span></div>
+<p class="fine">Unverified prices may exclude tax or shipping. We may earn a commission on purchases.</p>
 <div id="buckets"></div>
-<footer>GRITGRADE. No sponsored verdicts. Prices dated; re-verify before ordering.</footer>
-</div>
-
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('[data-count]').forEach(el=>{
-  const end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
-  const t0=performance.now(),dur=1400;
-  (function tick(t){const p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,3);
-    el.textContent=pre+(end*ease).toFixed(dec)+suf;
-    if(p<1)requestAnimationFrame(tick)})(t0);
-});
-</script>
-
-
-
-
-
-
+<p id="empty" hidden>No matches. <button data-group="All">Show all products</button></p>
+</main><footer>GRITGRADE · Michigan<br>Confirm the final price with the seller before ordering.</footer></div>
 <script id="order-cost">
 function currentOffer(c,now=Date.now()){
  if(!c||typeof c.checked!=='string'||!c.terms||!/^[-_A-Za-z0-9]{2,48}$/.test(c.code||'')||!/^https:\/\//.test(c.source||''))return false;
@@ -355,36 +226,38 @@ var BOARD=[
   {id:'insulator:cyberweld4523r',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4523r-1257004979.jpg?v=1788472330',url:'https://store.cyberweld.com/products/bernard-centerfire-mig-nozzle-insulator-cap-4523r',tier:'GRITGRADE Pick — Small',name:'Bernard 4523R genuine insulator, single, SMALL / DS-1 — Cyberweld',price:10.25,unit:'/ insulator',deal:'Free shipping on orders over $99',why:'For one small insulator, compare the total against the $14.95 shipped eBay offer before tax.'},
   {id:'insulator:cyberweld4423r',img:'https://cdn.shopify.com/s/files/1/0608/3864/1891/files/consumables-bernard-centerfire-mig-nozzle-insulator-cap-4423r-1257004982.jpg?v=1796141968',url:'https://store.cyberweld.com/products/bernard-centerfire-mig-nozzle-insulator-cap-4423r',tier:'GRITGRADE Pick — Large',name:'Bernard 4423R genuine insulator, single, LARGE / D-1 — Cyberweld',price:10.25,unit:'/ insulator',deal:'Free shipping on orders over $99',why:'One large insulator falls short. It takes ten at $10.25 each to clear the minimum.'}]},
   {cat:'MIG Tip Cleaners / Files',rows:[   {id:'tipclean:moderntrail-2pk',img:'https://i.ebayimg.com/images/g/UrAAAeSwI25rBRJf/s-l500.jpg',url:'https://www.ebay.com/itm/128213490070',tier:'Budget',name:'12-wire torch tip cleaner 2-pack, folding aluminum case — ModernTrail Co (eBay)',price:3.75,unit:'/ set landed',why:'$7.49 for 2 sets, free shipping = $3.75/set landed, US seller. 12 wires per set (not 13); listing calls it a folding cleaner in a compact aluminum case. Cheapest verified per-set price on eBay Dec 21.'},   {id:'tipclean:mk-13in1',img:'https://i.ebayimg.com/images/g/CfMAAeSw7c5qM2uY/s-l500.jpg',url:'https://www.ebay.com/itm/227524208176',tier:'GRITGRADE Pick',name:'13-in-1 tip cleaner set, 13 wires + flat file — mk-tradings (eBay)',price:5.35,unit:'/ set landed',why:'$5.35 free shipping. Full 13-wire set (#6-26) with file in the blue flip-cover case shown in the seller photo; sold listings for this set class run $5.09-$8.99 landed, so this sits at the floor. Provisional: no listing anywhere states a case-retainer mechanism in words — retention is photo-only on every set checked Dec 21. Last one when checked; delivery Dec 31-Jan 7.'},   {id:'tipclean:forney-reg',img:'https://i.ebayimg.com/images/g/fVgAAOxyKsZRvMFl/s-l500.jpg',url:'https://www.ebay.com/itm/331878535515',tier:'Pro',name:'Forney Regular tip cleaner kit — eBay',price:9.99,unit:'/ set landed',why:'$8.99 + $1.00 shipping = $9.99 landed. The name-brand staple (sold singles run $12.98 landed); flip-cover case in the seller photo. Paying for the brand and the known file quality.'}]},  {cat:'Contact Tips .030',rows:[   {id:'tips030:usweld10',img:'https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG',url:'https://www.ebay.com/itm/185292649023',tier:'Budget',name:'USWELD T-030 10-pack, Bernard Centerfire slip-in',price:1.60,unit:'/ tip',why:'$15.99 free USPS Priority shipping. Lowest outlay for a verified true .030 slip-in from the same seller as the .035/.045 picks; 16 sold.'},   {id:'tips030:usweld20',img:'https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG',url:'https://www.ebay.com/itm/185292648087',tier:'GRITGRADE Pick',name:'USWELD T-030 20-pack, Bernard Centerfire slip-in',price:1.20,unit:'/ tip',why:'$23.99 free USPS Priority shipping = $1.20/tip — the cheapest verified per-tip price Dec 21, and cheaper per tip than the same seller’s 30-pack ($37.99 = $1.27/tip). Brand-blind rule: all tips wear the same, per-tip landed decides.'},   {id:'tips030:ioc-genuine10',img:'https://www.zoro.com/static/cms/product/large/Z_pOtxlcpEx-.JPG',url:'https://www.ebay.com/itm/360898346454',tier:'Pro',name:'Bernard T-030 genuine 10-pack — IOC (eBay)',price:2.80,unit:'/ tip',why:'$27.99 free shipping, free returns = $2.80/tip. Genuine Bernard, 84 sold. A genuine 20-pack at $1.39/tip exists on eBay but the listing is 972 days old with no returns — not boarded.'}]}];(function(){
-var KEY='wtBuys',mine='wtMyBuys';
-var buys=JSON.parse(localStorage.getItem(KEY)||'{}');
-var my=JSON.parse(localStorage.getItem(mine)||'{}');
-var host=document.getElementById('buckets');
+const byId=id=>document.getElementById(id),host=byId('buckets'),input=byId('catalogSearch');
+let buys={};try{buys=JSON.parse(localStorage.getItem('wtBuys'))||{}}catch{}
+const groups={Gloves:/gloves/i,Welders:/^welders/i,Grinding:/discs|grinders|wire wheels/i,Safety:/boots|glasses|respirators|filters/i,MIG:/mig|contact tips|flux-core|spatter/i,TIG:/^tig/i,Plasma:/plasma/i,'Shop tools':/chalk|markers|magnets/i};
+let group='All';
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e}
+const catalog=BOARD.flatMap(({cat,rows})=>rows.slice().sort((a,b)=>(buys[b.id]?.n||0)-(buys[a.id]?.n||0)).map((r,i)=>({cat,r,i})));
 function render(){
- host.innerHTML='';
- BOARD.forEach(function(bucket){
-  var rows=bucket.rows.slice().sort(function(a,b){
-   return ((buys[b.id]||{}).n||0)-((buys[a.id]||{}).n||0);});
-  var div=document.createElement('div');div.className='bucket';
-  div.innerHTML='<h3>'+bucket.cat+'</h3>';
-  rows.forEach(function(r,i){
-   var q=r.quote,cost=orderCost(q);
-   var amount=cost?Math.round(cost.perUnit)/100:r.price;
-   var label=cost?(cost.estimated?'Estimated':'Checked'):'Unverified';
-   var b=buys[r.id]||{n:0,sum:0};
-   var row=document.createElement('div');row.className='row'+(i===0&&b.n>0?' leader':'');
-   row.innerHTML='<div class="rank">'+(i+1)+'</div>'+(r.img?'<img class="thumb" src="'+r.img+'" alt="'+r.name+'" loading="lazy" decoding="async" width="48" height="48">':'')
-    +'<div class="main">'+(r.tier==='GRITGRADE Pick'?'<span class="pickbadge">GRITGRADE PICK</span>':'<span class="lvl2">'+r.tier+'</span>')
-    +'<div class="name">'+r.name+'</div></div>'
-    +'<div class="price2">$'+amount.toFixed(2)+'<small>'+r.unit+'<br>'+label+'</small></div>'
-    +'<div class="buybox">'+(r.url?'<a class="buy" href="'+r.url+'" target="_blank" rel="noopener">Buy →</a>':'')
-    +'<span class="count">'+(b.n?b.n+' purchases · avg $'+(b.sum/b.n).toFixed(2)+' paid':'No purchases yet')+'</span></div>'
-    +'<div class="why">'+r.why+'</div>';
-   var condition=q?q.condition:r.deal;
-   if(condition){
-    var note=document.createElement('strong');
-    note.textContent=condition;
-    row.querySelector('.why').prepend(note);
-   }
+ const words=input.value.trim().toLowerCase().replace(/\bgl(?:u|o)v(?:e)?s?\b/g,'glove').split(/\s+/);
+ const visible=catalog.filter(({cat,r})=>{
+  if(group==='Coupons'){
+   if(!currentOffer(r.quote?.coupon||r.offer)||(r.quote?.coupon&&!orderCost(r.quote)))return false;
+  }else if(groups[group]&&!groups[group].test(cat))return false;
+  const hay=[cat,r.name,r.tier,r.why,r.deal,r.offer?.code,r.quote?.coupon?.code].join(' ').toLowerCase();
+  return words.every(w=>hay.includes(w));
+ });
+ host.replaceChildren();
+ byId('title').textContent=group==='All'?(words[0]?'Search results':'All products'):group;
+ byId('matches').textContent=visible.length+(visible.length===1?' item':' items');
+ byId('empty').hidden=visible.length>0;
+ document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
+ visible.forEach(({cat,r,i})=>{
+   const q=r.quote,cost=orderCost(q),amount=cost?Math.round(cost.perUnit)/100:r.price;
+   const label=cost?(cost.estimated?'Estimated':'Checked'):'Unverified';
+   const tile=el('article','row'),photo=el('a','photo'),row=el('div','body'),buy=el('a','buy','Buy →');
+   for(const link of [photo,buy]){link.href=r.url;link.target='_blank';link.rel='noopener sponsored';link.setAttribute('aria-label','View '+r.name+' at seller')}
+   const img=new Image(48,48);img.loading='lazy';img.decoding='async';img.alt=r.name;
+   img.onerror=()=>photo.replaceChildren(el('span','',cat));photo.append(img);img.src=r.img;
+   const price=el('div','price2','$'+amount.toFixed(2));price.append(el('small','',' '+r.unit),el('br',''),el('small','',label));
+   const why=el('details','why');why.append(el('summary','','Shop notes'),el('strong','',cat),el('p','',r.why));
+   row.append(el('div','tier',r.tier),el('h3','name',r.name),price);
+   const condition=q?q.condition:r.deal;
+   if(condition)row.append(el('div','condition',condition));
    const offer=q?.coupon||r.offer;
    if(currentOffer(offer)&&(!q?.coupon||cost)){
     const box=document.createElement('div'),copy=document.createElement('button'),link=document.createElement('a');
@@ -400,7 +273,7 @@ function render(){
      catch{copy.replaceWith(document.createTextNode('Hold to copy: '+offer.code))}
     };
     box.append(offer.terms,copy,link);
-    row.querySelector('.why').append(box);
+    row.append(box);
    }
    if(cost){
     var info=document.createElement('details');
@@ -411,15 +284,22 @@ function render(){
     info.append(title,document.createTextNode('Items '+usd(q.item)+' − discounts '+usd(q.discount)+' + shipping '+usd(q.shipping)+' + fees '+usd(q.fees)+' + '+(cost.estimated?'estimated ':'')+'tax '+usd(cost.tax)+' · '+q.date));
     row.appendChild(info);
    }
-   div.appendChild(row);
-  });
-  host.appendChild(div);
+   if(buys[r.id]?.n)row.append(el('small','',buys[r.id].n+' purchases'));
+   row.append(why,buy);tile.append(photo,row);host.append(tile);
  });
 }
+byId('menu').onclick=()=>{const m=byId('more');m.hidden=!m.hidden;byId('menu').setAttribute('aria-expanded',String(!m.hidden))};
+document.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{
+ group=btn.dataset.group;input.value='';byId('more').hidden=true;byId('menu').setAttribute('aria-expanded','false');render();
+});
+input.oninput=()=>{group='All';render()};
+document.querySelector('form').onsubmit=e=>{e.preventDefault();input.blur();render();byId('catalog').scrollIntoView()};
+const query=new URLSearchParams(location.search);
+input.value=query.get('q')||'';
+if(query.get('view')==='coupons')group='Coupons';
 render();
 })();
 </script>
-
 <script>
 (function(){
 var KEY='wtRequests';
@@ -449,28 +329,4 @@ render();
 })();
 </script>
 
-<script>
-(function(){
- const input=document.getElementById('catalogSearch'),all=document.getElementById('allItems'),gloves=document.getElementById('gloveFilter');
- function filter(){
-  const q=input.value.trim().toLowerCase().replace(/\bgl(?:u|o)v(?:e)?s?\b/g,'glove').replace(/\s+/g,' ');
-  let count=0;
-  document.querySelectorAll('.bucket').forEach(function(b){
-   const text=b.textContent.toLowerCase();
-   const show=q.split(' ').every(term=>text.includes(term));
-   b.style.display=show?'':'none';
-   if(show)count+=b.querySelectorAll('.row').length;
-  });
-  all.setAttribute('aria-pressed',String(!q));
-  gloves.setAttribute('aria-pressed',String(q==='glove'));
-  document.getElementById('matches').textContent=count?count+' products':'No matches. Try All products.';
- }
- input.addEventListener('input',filter);
- all.onclick=()=>{input.value='';filter()};
- gloves.onclick=()=>{input.value='Gloves';filter()};
- input.value=new URLSearchParams(location.search).get('q')||'';
- filter();
-})();
-</script>
-</body>
-</html>
+</body></html>
